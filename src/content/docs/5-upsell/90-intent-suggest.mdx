@@ -1,9 +1,12 @@
 ---
 title: "Intent suggest"
 description: "Let the intent read choose between your ranked candidates, so a gift-buyer and a shopper replacing something get different suggestions from the same cart — or the same feed. Rules first; a learned model only where it has proved it picks better."
-updated: 2026-11-07
+updated: 2026-11-20
 ---
 import Callout from '../../../components/Callout.astro';
+import Video from '../../../components/Video.astro';
+
+<Video src="https://youtu.be/JcHJTNgpPFw" title="Upsell – Intent Suggest: Match Offers to What the Shopper Came For" />
 
 Every offer ranks by the signal you pick — velocity, margin, conversion rate. **Intent suggest** adds a second, lighter pass on top: among the products your ranking already chose, it prefers the ones that suit **what the shopper came for**.
 
@@ -64,4 +67,4 @@ Behind it, QSortby records what shoppers with each intent went on to **buy** at 
 Because each shopper sees a different order, this layer is invisible from the storefront. Two places make it visible:
 
 - **Results → Intent** — what shoppers came for in the window you pick, how each kind behaves, what is trending with each, and when each peaks.
-- **The on/off test** — an [experiment](/docs/results/experiments) that switches intent off for half your shoppers on For You and every offer that ranks by intent, for a length you set. At the end it says how much more (or less) often the intent group bought, with a range — and if there is no clear difference, how large a difference the test could have seen. Home shows the result beside the running read.
+- **The on/off test** — an [experiment](/docs/results/experiments) that switches intent off for half your shoppers on For You and every offer that ranks by intent. QSortby sizes its length from your traffic — whole weeks, two to six — and shows the end date before you start. At the end it says how much more (or less) often the intent group bought, with a range — and if there is no clear difference, how large a difference the test could have seen. Home shows the result beside the running read.
