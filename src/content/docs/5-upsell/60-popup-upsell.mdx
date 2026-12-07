@@ -1,57 +1,70 @@
 ---
 title: "Popup upsell"
-description: "An offer that appears at a moment you choose — after an add to cart, on exit intent, once the cart is near your free-shipping threshold, or after a delay or scroll."
-updated: 2026-11-20
+description: "Show an offer at the right moment, on any page."
+updated: 2026-12-07
 ---
 import Callout from '../../../components/Callout.astro';
 import Video from '../../../components/Video.astro';
 
 <Video src="https://youtu.be/rqE-uW04fVM" title="Upsell – Popup Upsell: Trigger an Offer at the Exact Moment You Choose" />
 
-The popup is the only surface that can appear on **any** page, which makes it the most powerful and the easiest to overuse. It's built to be gated: a trigger decides *when*, and a [display rule](/docs/upsell/display-rules) decides *whether*.
+A popup can appear on any page of your store.
 
-Included from **Pro**, together with the rule engine. (Every new install runs on the Growth feature set for its first 10 days — see [Your first 10 days](/docs/getting-started/reverse-trial).)
+**Plan:** Pro and up.
 
-## Pick a trigger
+## Set it up
 
-Four of them, one per popup:
+1. Go to **Upsell** and press **Set up** next to **Popup**.
+2. Choose **when** it appears.
+3. Choose **which products** it shows.
+4. Add a [display rule](/docs/upsell/display-rules) so only some shoppers see it.
+5. Choose how it looks.
+6. Switch it on.
 
-- **After add to cart** — fires just after a shopper adds something. The most natural moment: they've committed, and you're suggesting a companion.
-- **On exit intent** — fires when the pointer heads for the browser chrome. Desktop only by nature.
-- **When close to free shipping** — fires after an add to cart that leaves the cart at least halfway to the threshold you set here, but still under it. Like the bar, it only fires when the cart is in your store's currency and the shopper is in your store's country. Pairs naturally with the [shipping bar](/docs/upsell/free-shipping-bar).
-- **After a delay or scroll depth** — one trigger with two ways to arm it. Set a delay in seconds, a scroll percentage, or both; whichever happens first fires the popup.
-
-Attach a published [display rule](/docs/upsell/display-rules) and the **rule's** trigger is used instead: the trigger picker is replaced by *"Set by the rule …"*. Set **Rule** to *None* to pick a trigger here again.
-
-## Keep it from becoming noise
-
-Two settings do most of the work here, and the defaults are deliberately quiet:
-
-- **Times per session** — how often one shopper can see it in a single visit. Default 1.
-- **Cooldown (hours)** — how long before a shopper who's already seen it can see it again. Default 24.
-
-<Callout type="warning" title="A popup with no rule shows to everyone">
-Rules are opt-in. A popup with none attached fires for every shopper who hits its trigger. On a page-wide surface that's rarely what you want — attach a rule so it fires for the carts that need the nudge.
+<Callout type="warning" title="Without a rule, everyone sees it">
+A popup with no display rule appears to every shopper. Too many popups put people off.
 </Callout>
 
-## Appearance
+## When it appears
 
-**Layout** is a centred **modal** or a corner **slide-in**; **size** sets the panel width. Then the usual grid or slider, columns, card style, and heading — or point it at one of your theme's product snippets so the cards match your storefront exactly.
+| Trigger | When |
+| --- | --- |
+| **After add to cart** | Just after they add a product. A good first choice. |
+| **On exit intent** | When they move the mouse to leave. Computers only. |
+| **When close to free shipping** | When the cart is at least halfway to the amount you set. |
+| **After a delay or scroll depth** | After some seconds, or after scrolling down. |
 
-The **Look** section decides the frame around those cards, so a popup can read as part of your store without code: heading alignment (left or centred) and font (the popup's own, or your theme's heading font), a line under the heading, corners (square, soft, round), how dark the page behind a modal goes, which corner a slide-in sits in, arrows and page dots on a modal slider, and the button — outline or filled, its colour, its text, and whether that text is in capitals. App cards carry a **size picker** under each product that has variants, so a shopper can add the right one without leaving the popup. Theme cards are still the theme's when you pick *Card style: theme* — nothing here styles a card — but one option, off by default, adds a size picker and an add-to-cart button under each theme card; leave it off if your theme's card already has a quick-add, or the card shows two.
+If you add a display rule, the **rule's** trigger is used instead.
 
-## What it suggests
+To keep it from being annoying:
 
-Three sources, chosen in **Products**:
+- **Times per session**: how often a shopper sees it in one visit. Default 1.
+- **Cooldown (hours)**: how long before they see it again. Default 24.
 
-- **Ranked** — **Rank by** and a **window**, the same choices as the cart drawer.
-- **Manual** — a hand-picked list.
-- **Related to a product in the cart** — bought together, added to cart together, viewed together, similar, or **goes-with**. You choose which cart product the list starts from — the most expensive, the first in the cart, the cheapest, or the one with the most units — and when that product has fewer related products than the popup shows, **Fill the rest by** tops it up from the ranking. For goes-with you also pick the rule: every enabled rule that pairs the product, or one rule in particular; it is stored by id, so renaming the rule keeps the popup on it.
+## Which products it shows
 
-Products in the cart and out-of-stock products are excluded whatever the source.
+Choose one under **How products are chosen**:
 
-## The gate is re-checked when it fires
+| Choice | What it shows |
+| --- | --- |
+| **Automatic** | Best sellers or another ranking. |
+| **Bought, added or viewed together** | Products other shoppers bought, added or viewed with something in this cart. |
+| **Similar** | Products like something in the cart. |
+| **Goes with** | Your [Goes-with](/docs/goes-with/goes-with-overview) pairs. |
+| **Manual** | Products you pick. |
 
-A popup is armed when the page loads but its rule is evaluated **when it actually fires**, against the cart as it stands at that moment. Carts change between arming and firing — a shopper removes an item, or crosses your threshold — and a check made at page load would already be stale. QSortby re-checks on the server, so a rule can't be bypassed from the browser.
+For the choices that start from a cart product, also choose **which one**, such as the most expensive. If it has too few related products, **Fill the rest by** adds more.
 
-If the rule no longer holds, nothing shows. That's the intended outcome, not a failure.
+## How it looks
+
+- **Layout**: a window in the middle, or a small panel in a corner.
+- **Look**: heading, corners, background and button style.
+- **Design**: QSortby's cards, your theme's own cards, or [your own HTML and CSS](/docs/upsell/own-design).
+
+QSortby's cards let shoppers choose a size. With theme cards, you can add a size picker and button. Leave this off if your theme's cards already have them.
+
+## If it doesn't appear
+
+QSortby checks the cart again at the moment it should appear. If the cart no longer matches your rule, it stays hidden.
+
+Testing it yourself? After you've seen it once, the **cooldown** hides it. Use a private browser window.

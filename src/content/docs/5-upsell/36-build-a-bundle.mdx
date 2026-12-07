@@ -1,0 +1,98 @@
+---
+title: "Build a bundle"
+description: "A page where shoppers pick several products for one deal."
+updated: 2026-12-07
+---
+import Callout from '../../../components/Callout.astro';
+
+Shoppers pick a few products on a page and get a deal on all of them. *Example: any 3 bikini sets for $125.*
+
+Shopify gives the discount, so the price stays the same at checkout.
+
+**Plan:** Pro and up.
+
+## Set it up
+
+There are two parts: create the bundle, then put it on your store.
+
+### 1. Create the bundle
+
+1. Go to **Upsell** and press **Set up** next to **Build a bundle**.
+2. Under **What goes in the bundle**, enter **How many to pick**.
+3. Choose where the products come from: **A collection**, or **Products I choose**. Then press **Choose collection** or **Choose products** and pick them.
+4. Under **The deal**, choose what shoppers get (see below).
+5. Write a heading and button text.
+6. Set **Status** to **Live on your store** and press **Save**.
+7. If you see **Allow discounts**, press it and accept in Shopify. You only do this once.
+
+### 2. Put it on your store
+
+1. Press **Open theme editor**. In the menu at the top, choose **Pages → Create template** and name it **bundle**.
+2. Press **Add section → Apps → Algorithm - Bundle**, then **Save**.
+3. In Shopify, go to **Online Store → Pages → Add page**. Under **Template**, choose **bundle**, then save.
+4. Add a link to this page in your store's menu, so shoppers can find it.
+
+## Choose the deal
+
+| Deal | Example: three $50 products | The shopper pays |
+| --- | --- | --- |
+| **A set price for the whole bundle** | 3 for $125 | $125 |
+| **A percentage off** | 20% off | $120 |
+| **An amount off** | $25 off | $125 |
+
+<Callout type="warning" title="With a set price, check your most expensive products">
+*3 for $125* applies to every product and size in the bundle, even a $200 one. Leave out anything you wouldn't sell at that price.
+</Callout>
+
+A bundle never costs more than buying the products separately. A percentage or amount can take off 90% at most.
+
+## Bundles with parts
+
+*Example: one top, then one bottom.*
+
+Press **Add a step**. Each step has its own products and its own number to pick. You can have up to three.
+
+## Sales and other discounts
+
+| Setting | Off (default) | On |
+| --- | --- | --- |
+| **Items already on sale can go in the bundle** | Sale items aren't shown on the bundle page. | They can be picked, and are discounted again. |
+| **Allow bundles together with other discounts** | The shopper gets the bundle or the other discount. | They can get both, if the other discount allows it too. This includes codes, automatic discounts and [gifts](/docs/upsell/gift-with-purchase). |
+
+The second setting applies to every bundle in your store.
+
+## What shoppers see
+
+1. They pick products and sizes. A panel shows how many are left to pick.
+2. When the bundle is full, they press the button.
+3. All the products go into their cart with the deal.
+
+**The deal only works on a complete bundle.** If they remove a product in the cart, or change its quantity, that bundle goes back to full price.
+
+Sold-out products aren't shown. From a collection, best sellers come first.
+
+## More than one bundle
+
+You can have up to 5 live. Copy the **Bundle ID** from each bundle and paste it into its block. If the block's **Bundle ID** is empty, it shows your first live bundle.
+
+Your live bundles can use 5 different collections and 300 hand-picked products in total. One step can have up to 50 hand-picked products.
+
+## See what it sold
+
+The bundle's page shows sales for the **last 30 days**: how many bundles, what shoppers paid, and how much was taken off.
+
+## If something isn't right
+
+| Problem | What to check |
+| --- | --- |
+| The page is empty | Does the bundle say **Live in Shopify**? If you use a **Bundle ID**, is it the right one? |
+| A product is missing | Is it sold out or on sale? |
+| *"This deal is only available in USD"* | A set price or amount only works in your store's currency. Use a percentage for other countries. |
+| There's no discount in the cart | Is the bundle complete? Is another discount being used instead? |
+| *"Your cart is too full for another bundle"* | The shopper needs to check out first. |
+
+## Stop it
+
+Set **Status** to **Off** and save.
+
+You can also stop all bundles from the **Discounts** page in Shopify. QSortby won't turn them back on until you press **Start bundles again**.

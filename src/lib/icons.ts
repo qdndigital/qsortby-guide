@@ -9,6 +9,7 @@
 const P: Record<string, string> = {
   // lucide shopping-cart — the Upsell section's glyph.
   cart: '<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>',
+  gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',
   rocket:'<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>',
   book: '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
   checks: '<path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/>',
@@ -72,7 +73,6 @@ const SECTION: Record<string, string> = {
   'upsell': 'cart',
   'results': 'barChart',
   'settings': 'sliders',
-  'how-it-works': 'book',
   'help': 'buoy',
 };
 
@@ -82,13 +82,14 @@ const DOC: Record<string, string> = {
   'start-here': 'compass',
   'setup': 'checks',
   'home': 'activity',
-  'reverse-trial': 'clock',
   'plans-and-limits': 'coins',
-  'check-what-it-did': 'eye',
   // Auto-sort
   'auto-sort-a-collection': 'ordered',
-  'the-six-recipes': 'sliders',
+  'recipes': 'sliders',
   'window-and-schedule': 'clock',
+  'sort-in-groups': 'layers',
+  'rank-tracker': 'barChart',
+  'changed-in-shopify': 'refresh',
   'test-mode-and-preview': 'flask',
   'snapshots-and-restore': 'history',
   'products-tab': 'package',
@@ -97,8 +98,9 @@ const DOC: Record<string, string> = {
   'theme-blocks': 'layout',
   // Personalization
   'create-a-rule': 'users',
-  'the-twelve-signals': 'sparkles',
+  'signals': 'sparkles',
   'why-this-order': 'lightbulb',
+  'for-you-collections': 'grid',
   // Goes with
   'goes-with-overview': 'link',
   'write-a-rule': 'pen',
@@ -108,6 +110,9 @@ const DOC: Record<string, string> = {
   'cart-upsell': 'cart',
   'free-shipping-bar': 'send',
   'bought-together': 'layers',
+  'gift-with-purchase': 'gift',
+  'build-a-bundle': 'package',
+  'own-design': 'pen',
   'thank-you-upsell': 'checks',
   'popup-upsell': 'bell',
   'display-rules': 'wrench',
@@ -122,11 +127,9 @@ const DOC: Record<string, string> = {
   'settings-overview': 'sliders',
   'storefront-data': 'database',
   'ai-connections': 'bot',
-  // How ranking works
-  'ranking-windows': 'clock',
-  'segment-matching': 'users',
   // Help
   'troubleshooting': 'buoy',
+  'faq': 'help',
   'glossary': 'book',
 };
 

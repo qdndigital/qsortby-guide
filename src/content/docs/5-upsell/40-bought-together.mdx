@@ -1,47 +1,39 @@
 ---
 title: "Frequently bought together"
-description: "Suggest what shoppers actually buy in the same order as the product they're viewing, with a best-sellers fallback for the weeks before you have enough pair data."
-updated: 2026-11-20
+description: "On a product page, suggest what other customers buy with it."
+updated: 2026-12-07
 ---
 import Callout from '../../../components/Callout.astro';
 import Video from '../../../components/Video.astro';
 
 <Video src="https://youtu.be/jSqE_TakDEg" title="Upsell – Frequently Bought Together: Real Co-Purchase Pairs" />
 
-This one is different from the other surfaces: it doesn't rank by velocity or margin, it ranks by **co-purchase**. QSortby reads your own order history and finds which products keep appearing in the same order as the one a shopper is looking at.
+This offer shows products that your customers often buy in the same order.
 
-Included from **Starter**. (Every new install runs on the Growth feature set for its first 10 days — see [Your first 10 days](/docs/getting-started/reverse-trial).)
+**Plan:** Starter and up.
 
-## Where it goes
+## Set it up
 
-It renders on the product page, through the QSortby block — add it in the theme editor where you want the rail to sit. The product being viewed is the *anchor*, and it's excluded from its own suggestions.
+1. Go to **Upsell** and press **Set up** next to **Frequently bought together**.
+2. Choose how many products to show (1 to 10), the heading and the **Design**: QSortby's cards, your theme's cards or [your own HTML and CSS](/docs/upsell/own-design).
+3. Choose a backup under **Only when pairs are missing** (see below).
+4. Switch it on.
+5. In your theme editor, open a product page and add the **Algorithm - Bought With** block. See [Theme blocks](/docs/auto-sort/theme-blocks).
 
-## What counts as a pair
+## How pairs are found
 
-Two products count as a pair only after they've appeared in the same order **at least twice**.
+QSortby looks at your orders from the last 365 days. Two products are a pair after they've been in the same order **at least twice**.
 
-<Callout type="note" title="Why once isn't enough">
-On a young store almost every pair has been seen exactly once. Surfacing those would present coincidence as insight — one shopper who happened to buy a candle and a phone cable would make that a "bundle" forever.
+A new store may not have any pairs yet. Until it does, QSortby fills the row with your backup, such as best sellers. The editor shows how many pairs you have.
+
+<Callout type="tip" title="No pairs yet?">
+Change the heading to *You may also like* until you have real pairs. The heading doesn't change by itself.
 </Callout>
 
-Pairs are recomputed from your last 365 days of orders within about a minute of any order holding two or more different products, and again in a nightly sweep, so the rail keeps up as buying habits shift.
+## Use different offers on different pages
 
-## The first few weeks
+1. Create more than one offer.
+2. Copy the **Upsell ID** from the offer's page.
+3. Paste it into the **Upsell ID** field of the block.
 
-Orders accrue from install, plus whatever history you import, so a store that hasn't imported its past orders has no pairs at all for a while. Rather than render an empty rail, QSortby tops it up from your shop-wide ranking.
-
-The editor tells you where you stand: it shows how many co-purchase pairs your store has, and warns you when that number is zero — every rail will be fallback until orders arrive. The fallback settings sit under an **Only when pairs are missing** badge, because real pairs always win when they exist.
-
-<Callout type="warning" title="The heading doesn't change when a rail is padded">
-The heading is your setting, and it renders the same whether the rail is genuine co-purchase data or partly your best sellers. If you'd rather not claim "bought together" on a young store, rename it to something like *"You may also like"* and switch back once your pair count is healthy.
-</Callout>
-
-## Settings
-
-- **Products to show** — 1 to 10 cards.
-- **Heading** — defaults to *"Frequently bought together"*.
-- **Layout** — grid or slider, columns on desktop and mobile.
-- **Card style** — App or Theme cards, same as the cart widget.
-- **Rank by / window** — used only for the fallback, ignored once you have enough pairs.
-
-Unlike the other surfaces, several bought-together widgets can each serve at once — one per block you place — so you can run a different one on different product templates. Copy the offer's **Upsell ID** from its editor into the block's *Upsell ID* field; a block with that field blank uses your first published one. Your plan caps how many you can create.
+If that field is empty, the block uses your first live offer.

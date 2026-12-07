@@ -1,58 +1,50 @@
 ---
-title: "Intent — what shoppers came for"
-description: "What shoppers came for in the range you pick — buying a gift, replacing something, close to buying, browsing, treating themselves — how each kind behaves, what is trending with each, when each peaks, and what Intent AI is actually doing for your store."
-updated: 2026-11-20
+title: "Intent: why shoppers came"
+description: "See whether shoppers come to browse, buy a gift, restock and more."
+updated: 2026-12-07
 ---
 import Callout from '../../../components/Callout.astro';
 import Video from '../../../components/Video.astro';
 
 <Video src="https://youtu.be/e3d_rhfPJLQ" title="Results – Shopper Intent: Discover What Visitors Came For" />
 
-[Intent suggest](/docs/upsell/intent-suggest) is invisible from the storefront by design — every shopper sees a slightly different order, so there is nothing to look at. **Results → Intent** is where it becomes visible: what your visits were actually read as, how each kind of shopper behaves, and whether the layer is earning anything.
+QSortby guesses why each shopper came, from how they browse. There are [five reasons](/docs/upsell/intent-suggest#the-five-reasons): treating themselves, replacing something, buying a gift, browsing, or close to buying.
 
-Full on **Growth**. **Pro** sees the *what shoppers came for* reading — the layer runs in shadow there, classifying and reporting without touching your storefront. Recording runs on every plan, so the day you upgrade the history is already there. (Every new install runs on the Growth feature set for its first 10 days — see [Your first 10 days](/docs/getting-started/reverse-trial).)
+**Results → Intent** shows what it found.
 
-## What shoppers came for
+**Plan:** Growth sees everything. Pro sees the first card.
 
-The share of visits in the range read as each of the five intents, with the count of **visits read** against visits in total. A visit is a 30-minute run of behaviour, and it is read **once its behaviour points clearly at one intent** — so a short visit, or one that stays ambiguous, is *not read yet* and shown in grey rather than forced into a bucket. If 90% of your read traffic lands in one intent, your [intent keywords](/docs/settings/settings-overview) are probably too generic for your catalogue.
+## What each card tells you
 
-On Growth it is one table with how each kind of shopper behaves beside its share: visits, product views, carts, purchases and revenue per intent, with visits by day underneath, coloured by intent. This is the table that tells you whether *Close to buying* is really closing, and how much a *Browsing* visit is worth to you.
+| Card | Question it answers | What you can do |
+| --- | --- | --- |
+| **What shoppers came for** | Why do people visit, and which visits end in a sale? | Many gift buyers? Put gift sets up front. |
+| **Do the tags match what shoppers buy?** | Are your products tagged well? | If not, fix the tags in **Settings → Product data & AI**. |
+| **Trending with each intent** | What is each kind of shopper into right now? | Show these products on your home page. |
+| **When it peaks** | What time do they visit? | Plan your emails and sales around it. |
+| **What Intent AI is doing** | Is it switched on, and does it help? | See below. |
 
-## Do the tags match what shoppers buy?
+The numbers count **visits**, not people. Someone who comes three times counts three times.
 
-Per intent, how often its shoppers bought a product tagged for that intent, against everyone else, and how many times as often. It is shown from 30 purchases on each side, and it describes what those shoppers bought, not what Intent AI caused — part of a match is built in, because a visit is read as gift buying partly from opening a gift page.
-
-## Trending with each intent
-
-Which products are rising with each kind of shopper: what gift-buyers are moving toward this week that they weren't last week. **New** and **Rising** appear once the period before this one was read too, so they take a range or two to show up on a fresh install.
-
-## When it peaks
-
-Visits by the hour they started — as an hour-by-weekday grid once the range covers a week, as hourly bars before that — for all visits or one intent you pick, in **your store's own time zone**. A short **summary** under it says what the peak is. A store whose gift-buying clusters on weekday lunchtimes and whose browsing clusters on Sunday evenings has two audiences, and that is worth knowing before you write copy or schedule a popup.
+Some visits show as **not read yet**. They were too short, or it wasn't clear why the shopper came.
 
 ## What Intent AI is doing
 
-The honest status card:
+| Line | Meaning |
+| --- | --- |
+| **Mode** | **Live**: it changes the order on your store. **Shadow**: it only reports. |
+| **Products with intent tags** | How many products it can use. Products without tags get no help. |
+| **Collections** | Whether any of your For You collections use it. |
+| **How products are chosen** | By tags, or by a trained model. |
+| **Learned picks** | Whether it has learned what each kind of shopper buys in your store. |
+| **Checked against orders** | How often its guess matched what people then bought. |
+| **Measured lift** | The result of an [on/off test](/docs/results/experiments). |
 
-- **Mode** — *Live* when intent is applied to your storefront, *Shadow* when it is only read.
-- **Visits read**, and **Products with intent tags** — how many active products carry one; an untagged product scores no intent at all.
-- **Collections** — whether intent reaches your collections. It does so through a personalize collection with *Rank by intent* on; the card tells you when there isn't one, or when there is but the switch is off.
-- **How products are chosen** — *By rules: a product's intent tags against the shopper's intent* until a model ranks. A model in training says it does not rank yet; once the trainer has checked it, the card says by how much it ranked what shoppers went on to click, add or buy better or worse than the tag match, on visits it had not learned from, with its range — measured on past visits, not in sales.
-- **Learned picks** — per intent, whether the products QSortby learned each intent's shoppers buy beat your top 10 best sellers on recent orders. Picks are used only with at least 30 buying visits, four weeks of visits, and a win on three nights in a row; the badge reads *Ready* until your storefront actually uses them, and *On* when it does.
-- **Checked against orders** — an order is evidence about the reading. A visit read as *Buying a gift* that ended in a gift order agrees; one that ended in a repeat buy does not. Once at least thirty such buying visits exist in the last 30 days, it says how often the reading agreed with what the order showed. *Treating themselves* is read mostly from price and is left out of that number; it is a weak proxy.
-- **For You serves** — how many first-page For You serves ranked with the shopper's intent.
-- **Measured lift** — the result of the **on/off test**, or *Not measured yet*. The test switches intent off for one group of shoppers on For You and every upsell that ranks by intent, runs a length worked out for you (two to six weeks), and reports how much more (or less) often the intent group bought, with a range. See [Experiments](/docs/results/experiments).
+*Measured lift* is the line to trust. It shows whether Intent AI really sells more.
 
-An **AI summary** at the top of the page is a starting read of these figures, not a verdict; where AI summaries are not available it is one plain sentence from the same figures.
+## If the page is empty
 
-<Callout type="note" title="It counts visits, not shoppers">
-A shopper who comes three times in a week appears three times, possibly read three different ways. That is deliberate: intent is a property of a visit, not of a person — the same person is a gift-buyer in December and a restocker in January.
-</Callout>
-
-## Why it might be empty
-
-- A brand-new install has nothing until the theme app embed has been collecting for a while.
-- Traffic that lands, buys fast and leaves is often never read clearly, and shows as *not read yet*.
-- Visitors who haven't granted **analytics** consent send almost nothing, so they can't be read either. See the note in [Set up QSortby](/docs/getting-started/setup).
-
-If the page says no visit in this range was read yet, it is usually one of those three rather than a fault.
+- **New store**: give it a few days.
+- **Theme app embed off**: see [Setup](/docs/getting-started/setup), step 1.
+- **Cookie banner**: QSortby can't read shoppers who haven't agreed to analytics.
+- **Almost everything is one reason**: your **Intent keywords** may be too general. Edit them in **Settings → Product data & AI**.

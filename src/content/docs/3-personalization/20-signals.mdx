@@ -1,0 +1,52 @@
+---
+title: "Personalization signals"
+description: "What each signal does, and which ones need extra setup."
+updated: 2026-12-07
+---
+import Callout from '../../../components/Callout.astro';
+import Video from '../../../components/Video.astro';
+
+<Video src="https://youtu.be/sRIcSJTk-0g" title="Personalization – The Twelve Signals & What Each Needs" />
+
+A **signal** is a reason to move a product up. In a [personalization rule](/docs/personalization/create-a-rule), you choose the signals for each group and put them in order.
+
+## Which signals to use
+
+Start with two or three. Some good mixes:
+
+| Shoppers | Try |
+| --- | --- |
+| New visitors | Top sellers, New arrivals, Session intent |
+| Returning visitors | Recently viewed, Favorite category affinity, Top sellers |
+| People with items in the cart | Bought together, Cart history, Top sellers |
+| Repeat customers | Repeat purchase, Recently viewed, New arrivals |
+
+## All signals
+
+| Signal | Moves up products that… | Works for new visitors? |
+| --- | --- | --- |
+| **Top sellers** | sell the most in your store | Yes |
+| **New arrivals** | launched in about the last 30 days | Yes |
+| **Trending** | sell faster than a month ago | Yes |
+| **Recently viewed** | the shopper looked at | Yes, after a few pages |
+| **Session intent** | are like what they clicked in this visit | Yes, after a few pages |
+| **Price affinity** | are near the prices they look at | Yes, after a few pages |
+| **Cart history** | are in their cart now | Yes, once they add something |
+| **Bought together** | others buy with what's in their cart or what they just viewed | Yes, after a few pages |
+| **Favorite category affinity** | match the categories they like | After some browsing. Needs setup. |
+| **Intent match** | suit why they came, such as buying a gift | Needs setup |
+| **Repeat purchase** | they bought before | No. Needs setup. |
+
+<Callout type="warning" title="Don't use Return rate penalty">
+It should move down products that are often returned. It has a known problem and doesn't change the order yet.
+</Callout>
+
+## Signals that need setup
+
+A signal with no data simply does nothing. The editor marks it **No data**.
+
+| Signal | What to do |
+| --- | --- |
+| **Favorite category affinity** | In **Settings → Product data & AI**, run **Fill product values with AI**. |
+| **Repeat purchase** | Mark products people buy again, such as refills, with QSortby's **Replenishable** metafield in Shopify. |
+| **Intent match** | You need Growth, **Intent suggest** switched on, and products with intent tags. See [Intent suggest](/docs/upsell/intent-suggest). |

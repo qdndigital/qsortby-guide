@@ -1,54 +1,57 @@
 ---
-title: "Test mode & preview — look before anything goes live"
-description: "Preview is a dry run you look at once. Test mode is a state: QSortby keeps computing the order without publishing it, and can show it in your own theme through a temporary preview collection that deletes itself."
-updated: 2026-11-20
+title: "Preview and test mode"
+description: "See the new product order before your shoppers do."
+updated: 2026-12-07
 ---
 import Callout from '../../../components/Callout.astro';
 import Video from '../../../components/Video.astro';
 
 <Video src="https://youtu.be/YLGJqeud-Q0" title="Auto-Sort – Test Mode & Preview: Try a Sort Before It Goes Live" />
 
-Two tabs on a collection both sound like "look before you leap", and they differ on whether they are an **act** or a **state**.
-
-## Preview — a dry run
-
-Change the recipe, the window or any other setting on the **Setup** tab, then open **Preview**. QSortby computes the order those settings would produce and shows it side by side with what is live now: products added, removed and moved, with the counts at the top. Nothing is written. Close the tab and nothing has happened.
-
-Preview is also the quickest way to **compare two recipes** on the same collection: read the difference before you commit, and only then save.
-
-## Test mode — a state
-
-**Test results** is where test mode lives, and the tab is always present so you can discover it rather than having to know it exists. Press **Turn on test mode** and the collection keeps doing everything it would normally do — recomputing the order on its schedule, reacting to new orders — except the last step: **nothing is published to your real collection**. The banner says so on every tab: *Test mode — changes are not published*.
-
-What you get instead is a running report of what the order *would* have been, so a recipe you are unsure about can be watched for a week against real traffic before shoppers see it.
-
-<Callout type="note" title="Test runs count against a monthly allowance on Free">
-A Free store can run 50 test computations a month and keep 3 live previews at a time. Paid plans lift both — Starter removes the test-run cap and allows 25 previews; Pro and Growth have no cap on either.
+<Callout type="note" title="The video shows an older screen">
+Test mode used to have its own *Test results* tab. It is now on the **Preview** tab.
 </Callout>
 
-## Preview in my theme — the temporary collection
+- **Preview** shows the new product order once. Nothing changes on your store.
+- **Test mode** holds every change until you approve it.
 
-A table of products is one thing; the collection page in your own theme, with your own cards and filters, is another. **Preview in my theme** publishes the tested order to a **separate temporary collection** — titled `QSortby - <your title> - Test`, with the handle `qsortby-<your handle>-test` — and gives you its storefront link. The real collection is never touched.
+## Preview an order
 
-You choose how long it stays up, per collection:
+1. Change the settings on the **Setup** tab and press **Save**.
+2. Open the **Preview** tab.
+3. Compare it with what's live now.
+4. If you're happy, press **Push to Shopify**. If not, change the settings again.
 
-| Lifetime | What happens |
-| --- | --- |
-| **30 minutes** (default) | Deleted from Shopify half an hour after it was published |
-| **1 hour · 10 hours · 24 hours** | The same, on a longer clock |
-| **Until I delete it** | Stays until you press **Delete preview now**, or leave test mode |
-
-Changing the lifetime restarts the clock on a preview that is already up. While a preview is live, QSortby republishes it whenever the tested order changes, so what you see in your theme is always the current test result — and when the window ends, the collection is **deleted** from Shopify, not just hidden, so it never lingers in your admin. Leaving test mode deletes it too.
-
-<Callout type="tip" title="Share the link with someone who doesn't use the app">
-The preview collection is an ordinary storefront URL. Send it to a colleague or a client and they see exactly the tested order in the real theme — no app access needed, and nothing they can accidentally change.
+<Callout type="warning" title="Saving can go live">
+If **Push to Shopify automatically** is on, the next scheduled sort uses your saved settings. To be sure nothing goes live, turn on test mode first.
 </Callout>
 
-## Two ways out of test mode
+## Use test mode
 
-The Test results tab ends with both:
+**Turn it on:** open the **Preview** tab, find **Hold changes before they go live** and press **Turn on test mode**. A banner reminds you that changes are not published.
 
-- **Apply to live** — the tested order becomes the live one. A snapshot of the current live order is saved first, as with any sort.
-- **Turn off test mode** — your live collection is left exactly as it is, the preview collection is deleted, and future saves and scheduled sorts reach Shopify again.
+QSortby keeps working out the new product order on schedule, but your store stays the same.
 
-Either way, the settings you tested stay on the Setup tab; test mode only ever decided whether they were written.
+**When you're done**, choose one:
+
+- **Apply to live**: the tested order goes to your store. The old order is saved first.
+- **Turn off test mode**: your store stays as it is. From then on, scheduled sorts go live again.
+
+## See it in your own theme
+
+While test mode is on:
+
+1. On the **Preview** tab, choose **Keep the preview for**: 30 minutes, 1 hour, 10 hours, 24 hours, or until you delete it.
+2. Press **Preview in my theme**.
+3. Press **Open the preview collection**.
+
+QSortby makes a temporary collection called *QSortby - (your title) - Test*. Your real collection isn't touched. You can send the link to a colleague. The temporary collection is deleted when time is up or when you leave test mode.
+
+## Limits
+
+| | Free | Starter | Pro and Growth |
+| --- | --- | --- | --- |
+| Test runs per month | 50 | Unlimited | Unlimited |
+| Live previews at a time | 3 | 25 | Unlimited |
+
+Personalize collections don't have a Preview tab, because every shopper sees a different order.

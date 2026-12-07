@@ -1,0 +1,31 @@
+---
+title: "When a collection is changed in Shopify"
+description: "Why QSortby paused a collection, and how to start it again."
+updated: 2026-12-07
+---
+import Callout from '../../../components/Callout.astro';
+
+If you, your team or another app changes a collection in Shopify, QSortby **doesn't overwrite it**. It stops updating that collection and waits for you.
+
+You'll see:
+
+- **Changed in Shopify** in the collection list.
+- **Paused — this collection was changed in Shopify** on the collection page.
+
+## What counts as a change
+
+- Moving products by hand.
+- Changing the sort type, for example from *Manual* to *Price*.
+- Adding or removing products in a collection that **QSortby fills**.
+
+## What to do
+
+**To use QSortby's order again:** open the collection and press **Resume sorting**. This replaces the change made in Shopify.
+
+**To keep the change:** leave the collection paused. QSortby won't touch it.
+
+**To keep some products at the top for good:** resume, then use [Sort in groups](/docs/auto-sort/sort-in-groups).
+
+<Callout type="note" title="When QSortby doesn't check">
+QSortby checks before each **scheduled** sort. It doesn't check when you press **Push to Shopify**, **Apply to live** or **Resync now**, or restore a snapshot. Collections that only move sold-out products to the end are never paused.
+</Callout>

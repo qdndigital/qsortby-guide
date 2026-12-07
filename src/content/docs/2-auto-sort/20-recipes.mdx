@@ -1,0 +1,86 @@
+---
+title: "Which recipe to pick"
+description: "Every way QSortby can sort a collection, and which one suits you."
+updated: 2026-12-07
+---
+import Callout from '../../../components/Callout.astro';
+import Video from '../../../components/Video.astro';
+
+<Video src="https://youtu.be/e8cDFOFe2pc" title="Auto-Sort – The Six Sorting Recipes: What Each One Ranks By" />
+
+A **recipe** is the rule QSortby uses to sort a collection. If you're not sure, choose **Best selling** over the last 30 days.
+
+## Pick by what you want
+
+| You want to… | Use | Where to pick it |
+| --- | --- | --- |
+| Show what sells most | **Best selling** | Collection page |
+| Show what earns the most money | **Top revenue** | Apply a recipe |
+| Show what makes the most profit | **Most profitable** | Apply a recipe |
+| Show what is getting popular now | **Trending now** | Apply a recipe |
+| Show new products | **Newest arrivals** | Apply a recipe |
+| Show products people buy again | **Customer favorites** | Apply a recipe |
+| Show products about to sell out | **Selling fast** | Apply a recipe |
+| Show the best-reviewed products | **Top rated** | Collection page |
+| Show a different order to each shopper | [**Personalize**](/docs/personalization/for-you-collections) | Create collection |
+
+- **Collection page**: open the collection and use **Sort products by**.
+- **Apply a recipe**: in **Auto-sort → Collections**, tick the collection and press **Apply a recipe**.
+- **Create collection**: press **Auto-sort a collection** to make a new one. Every recipe is available there.
+
+## All recipes
+
+### Based on sales
+
+| Recipe | What goes first | What is left out |
+| --- | --- | --- |
+| **Best selling** | Most units sold. | — |
+| **Top revenue** | Most money earned, before refunds. | Products with no sales. |
+| **Most profitable** | Highest margin. | Products with no margin set. |
+| **Customer favorites** | Highest share of customers who bought it again in the last year. | Products with fewer than 5 buyers. |
+| **Trending now** | Fastest **growth rate**. A product with very few sales can't lead. | Products with no recent sales. |
+| **Trending / Rising** | Most **extra units** compared with the period before. | Products that aren't growing. |
+| **Selling fast** | Fewest days of stock left. | Sold-out products, and products with no sales. |
+
+### Based on what shoppers do
+
+These need the [theme app embed](/docs/getting-started/setup) to be on.
+
+| Recipe | What goes first |
+| --- | --- |
+| **Most impressions** | Seen the most. |
+| **Most clicked to PDP** (or *Most click detail*) | Clicked the most. |
+| **Highest CTR** | Clicked most often when seen (clicks ÷ views). |
+| **Most added to cart** | Added to cart the most. |
+| **Best converting** | Bought most often when seen (units sold ÷ views). |
+
+A product with no data is left out. For *Highest CTR* and *Best converting*, QSortby is careful with small numbers, so one lucky click won't put a product on top.
+
+<Callout type="warning" title="Longest dwell doesn't work yet">
+QSortby doesn't record the time this recipe needs. Please choose another one.
+</Callout>
+
+### Based on the product
+
+| Recipe | What goes first |
+| --- | --- |
+| **Top rated** | Best reviews. A product needs at least 5 reviews. |
+| **Newest arrivals** | Latest launch date. |
+
+## What some recipes need
+
+| Recipe | What to do first |
+| --- | --- |
+| **Most profitable** | Fill in QSortby's **Margin %** metafield on each product in Shopify. It does **not** use Shopify's *Cost per item*. |
+| **Newest arrivals** (*New & selling* in Setup) | Fill in QSortby's **Live date** metafield on each product. It does **not** use the date you created the product. |
+| **Top rated** | Use a review app such as Judge.me, Fera, REVIEWS.io or Stamped. Changed review apps? Pick the new one in **Settings → Integrations**. |
+
+A product without this information can't be ranked.
+
+## Common questions
+
+**What happens to products that are left out?** In your own collections they stay, below the ranked ones. In a collection QSortby fills, they're used only if there is still room. The two *Trending* recipes are never topped up: if four products qualify, you get four.
+
+**Best selling or Trending now?** A product that sells 160 units every month is a *best seller*. A product that went from 4 units to 11 this week is *trending*. The [Products tab](/docs/auto-sort/products-tab) helps you find your best sellers.
+
+**Is it the same as Shopify's Best selling?** No. Shopify uses its own sales figure and ignores stock. QSortby counts units in the time window you choose, and moves sold-out products to the end.

@@ -21,9 +21,9 @@ const fmt = updated ? new Intl.DateTimeFormat('en', { dateStyle: 'medium' }).for
   <div class="shell">
     <Sidebar groups={groups} current={info.url} />
     <article class="article" data-pagefind-body>
-      <button class="focus-btn" id="focusBtn" type="button" aria-label="Toggle focus mode">
+      <button class="focus-btn" id="focusBtn" type="button" aria-label="Show or hide the menus">
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V4h4M16 8V4h-4M4 12v4h4M16 12v4h-4"/></svg>
-        <span id="focusLbl">Focus</span>
+        <span id="focusLbl">Hide menus</span>
       </button>
       <details class="mnav" data-pagefind-ignore>
         <summary>Browse the guide</summary>
@@ -57,12 +57,6 @@ const fmt = updated ? new Intl.DateTimeFormat('en', { dateStyle: 'medium' }).for
   <button class="edge l" id="edgeL" type="button" aria-label="Show navigation menu"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5l-5 5 5 5"/></svg><span class="lbl">Menu</span></button>
   <button class="edge r" id="edgeR" type="button" aria-label="Show on-this-page contents"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5l5 5-5 5"/></svg><span class="lbl">On this page</span></button>
 
-  <!-- first-visit hint -->
-  <div class="focus-hint" id="focusHint">
-    <span>Menus are tucked away for bigger images — <b>hover the edges</b> to peek them, or <b>Focus</b> to pin. Click any image to zoom.</span>
-    <button id="focusHintOk" type="button">Got it</button>
-  </div>
-
   <!-- image lightbox -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
     <img id="lbImg" alt="" />
@@ -77,14 +71,14 @@ const fmt = updated ? new Intl.DateTimeFormat('en', { dateStyle: 'medium' }).for
       if (!shell) return;
       const btn = document.getElementById('focusBtn');
       const lbl = document.getElementById('focusLbl');
-      const KEY = 'ugs_doc_focus'; // 'off' = user pinned menus visible
+      const KEY = 'ugs_doc_focus'; // 'on' = the reader chose to hide the menus
       const setFocus = (on, save) => {
         shell.classList.toggle('focus', on);
-        if (lbl) lbl.textContent = on ? 'Show menus' : 'Focus';
+        if (lbl) lbl.textContent = on ? 'Show menus' : 'Hide menus';
         if (save) try { localStorage.setItem(KEY, on ? 'on' : 'off'); } catch {}
       };
       let saved; try { saved = localStorage.getItem(KEY); } catch {}
-      setFocus(saved !== 'off', false); // default ON
+      setFocus(saved === 'on', false); // menus show unless the reader hid them
       btn && btn.addEventListener('click', () => setFocus(!shell.classList.contains('focus'), true));
 
       let t;
@@ -103,22 +97,6 @@ const fmt = updated ? new Intl.DateTimeFormat('en', { dateStyle: 'medium' }).for
       bind(['zoneR', 'edgeR', shell.querySelector('.toc')], 'toc-peek');
       ['edgeL', 'edgeR'].forEach((id) => document.getElementById(id)?.addEventListener('click', () => setFocus(false, true)));
 
-      // first-visit visual cue: pulse the handles + a one-time hint toast
-      const hint = document.getElementById('focusHint');
-      let seen; try { seen = localStorage.getItem('ugs_doc_hint'); } catch {}
-      if (!seen && shell.classList.contains('focus') && hint) {
-        const edges = Array.from(document.querySelectorAll('.edge'));
-        edges.forEach((e) => e.classList.add('hint'));
-        const showT = setTimeout(() => hint.classList.add('show'), 650);
-        const dismiss = () => {
-          clearTimeout(showT); hint.classList.remove('show');
-          edges.forEach((e) => e.classList.remove('hint'));
-          try { localStorage.setItem('ugs_doc_hint', '1'); } catch {}
-        };
-        document.getElementById('focusHintOk')?.addEventListener('click', dismiss);
-        setTimeout(dismiss, 9000);
-        ['zoneL', 'zoneR', 'edgeL', 'edgeR'].forEach((id) => document.getElementById(id)?.addEventListener('mouseenter', dismiss, { once: true }));
-      }
     })();
 
     // ---- Image lightbox: click to zoom from source, scroll to zoom, drag to pan ----
@@ -173,6 +151,14 @@ const fmt = updated ? new Intl.DateTimeFormat('en', { dateStyle: 'medium' }).for
   </script>
 
   <script>
+    // The menu is longer than the screen: bring the open page into view.
+    const side = document.querySelector('.sidebar');
+    const here = side?.querySelector('a.on');
+    if (side && here) {
+      const gap = here.getBoundingClientRect().top - side.getBoundingClientRect().top;
+      side.scrollTop += gap - side.clientHeight / 2;
+    }
+
     const links = Array.from(document.querySelectorAll('.toc a[data-toc]'));
     if (links.length) {
       const map = new Map(links.map((a) => [a.getAttribute('data-toc'), a]));

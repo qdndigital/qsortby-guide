@@ -1,48 +1,49 @@
 ---
-title: "Home — is QSortby making money?"
-description: "Home answers one question with one number: influenced revenue. Then what is running, what needs attention, and what happened recently."
-updated: 2026-11-20
+title: "Home"
+description: "See what QSortby is earning, what is running, and what needs your attention."
+updated: 2026-12-07
 ---
 import Callout from '../../../components/Callout.astro';
 import Video from '../../../components/Video.astro';
 
 <Video src="https://youtu.be/a19sy9V2dxc" title="Getting Started – Home Dashboard: The One Number & What Is Running" />
 
-**Home** is the app's own name at the top of the left-hand menu — click it from anywhere. It is built around the one number worth judging this app on: **influenced revenue**, the total of orders containing a product QSortby ranked before the shopper bought it.
+Home answers one question: **is QSortby helping you sell?** To open it, click the app's name at the top of the menu.
 
-## The number, and what it is not
+## Influenced revenue
 
-Influenced revenue is **last-touch attribution**. The tag is written when a shopper opens a product from a surface QSortby ordered, it expires after thirty minutes, and an order placed inside that window counts. An order placed the next day counts for nothing. An upsell is credited only with the items a shopper added from it, never with the whole order around them.
+This is the main number. It adds up the orders QSortby had a part in. An order counts when:
 
-It measures **influence, not proven cause** — a shopper who would have bought anyway is counted the same as one who would not. The app never uses the word "caused", and neither does this guide. Treat it as the upper bound of what the sorting touched. For the For You and Best Sellers blocks, and for Intent AI, an [experiment](/docs/results/experiments) can tell you more; a collection's own order is not split-tested — check it with test mode and its snapshots.
+1. A shopper opens a product from a collection, block or offer that QSortby controls.
+2. They add it to the cart within **30 minutes**.
+3. They buy. The order counts even if they pay later, such as the next day.
 
-<Callout type="tip" title="A smaller honest number beats a bigger one">
-Most apps in this category report last-touch revenue without saying so. Ours is labelled, so you can weigh it — and compare like with like when you evaluate another app.
+With **Buy it now**, the whole checkout must finish within the 30 minutes.
+
+For an upsell offer, only the products added from that offer count, not the whole order.
+
+<Callout type="note" title="Influenced does not mean caused">
+Some of these shoppers would have bought anyway. To find out whether a change really sells more, run an [A/B test](/docs/results/experiments).
 </Callout>
 
-## When your numbers arrive
+## When numbers appear
 
-A fresh install has nothing to show, and Home says so rather than drawing an empty chart. Three things have to be true first: the theme app embed is on, at least one collection is being sorted, and shoppers have placed orders since. On a new shop the first figure usually appears within a day or two of Setup; on a quiet shop it can take longer, and that is the shop, not the app.
+You need three things:
 
-If the embed stops reporting, Home says so at the top — *Your storefront pixel stopped reporting N hours ago* — and the figures below are marked **frozen** rather than silently going stale. Auto-sort keeps running on your orders in the meantime; it is measurement that stops, not sorting.
+1. The theme app embed is on ([Setup](/docs/getting-started/setup), step 1).
+2. At least one collection is being sorted.
+3. Shoppers have placed orders since then.
 
-## Running now
+Most stores see a first number within a day or two.
 
-What QSortby is doing for your store at this moment: the collections it keeps sorted (up to four, the highest-earning first), the recipe each runs — with the sold-out and Goes-with rules that modify it named in the same line — its status, and what it earned. The published personalization rule is listed under the personalized collection it changes. Each row is a link to the thing itself.
+## What else is on Home
 
-## Needs attention
+- **Health**: shows whether your storefront is sending data, and whether your orders have been imported.
+- **Running now**: up to four collections QSortby keeps sorted, with their recipe, status and earnings. Click one to open it.
+- **Needs attention**: things to look at, such as a collection that hasn't re-sorted in two days because its schedule is off, or an import that stopped.
+- **Intent AI, tested**: the result of a finished [Intent AI test](/docs/results/experiments), shown for 60 days.
+- **Recent activity**: when your top three collections last sorted.
 
-Two kinds of item land here, and neither means something is broken:
-
-- **A collection on a Manual schedule that has not re-sorted in over two days.** Nothing is wrong — it simply will not move on its own, which is worth saying out loud before you go looking for a fault. Open it and pick a schedule, or leave it if that order is deliberate.
-- **An import that stopped.** *Reading your orders stopped* heads the list above everything else, because every figure on the page is built on what landed before it stopped. Resuming continues from where it got to.
-
-A collection frozen by a plan cap is not listed here; it has its own banner on Auto-sort.
-
-## Intent AI, tested
-
-When an [Intent AI](/docs/results/intent) on/off test has finished with a result, Home shows it for 60 days, in the test's own words — with the number of shoppers and the dates, so a difference from forty visits is never dressed up as a result. A test that is still running shows nothing here.
-
-## Recent activity
-
-Three of your sorted collections, the highest-earning first, with how long ago each last sorted. It is a quick check that sorting is still landing; the full history is each collection's [Snapshots](/docs/auto-sort/snapshots-and-restore) page.
+<Callout type="tip" title="Seeing “Your storefront pixel stopped reporting”?">
+The theme app embed has stopped sending data. Sorting still works, but views and clicks are not being counted. Follow [Setup](/docs/getting-started/setup), step 1, to switch it back on.
+</Callout>

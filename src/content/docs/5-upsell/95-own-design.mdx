@@ -1,0 +1,91 @@
+---
+title: "Use your own HTML and CSS"
+description: "For developers: replace an offer's design with your own code."
+updated: 2026-12-07
+---
+import Callout from '../../../components/Callout.astro';
+
+If you know HTML and CSS, you can design an offer yourself. If you don't, keep the standard design or ask a developer.
+
+It works for the **cart drawer**, **free-shipping bar**, **frequently bought together**, **popup**, **gift with purchase** and **bundle**. It isn't available for in-checkout and thank-you offers, because Shopify draws those.
+
+## Set it up
+
+1. Open the offer and find **Design**.
+2. Choose **My own HTML and CSS**. You start with a working example.
+3. Edit the code. The preview updates as you type.
+4. Press **Save**.
+
+To go back, choose the standard design again. Your code is kept.
+
+## How it works
+
+Your HTML is the whole design. Two things connect it to QSortby:
+
+- **Attributes** tell QSortby what each part does, such as which button adds a product.
+- **Variables** are filled in for you, such as a product's name.
+
+Example for the cart drawer:
+
+```html
+<div class="my-cart">
+  <p>{{heading}}</p>
+
+  <!-- data-product: this part repeats for every product -->
+  <div class="my-cart__row" data-product>
+    <img src="{{product.image}}" alt="">
+    <a href="{{product.url}}">{{product.title}}</a>
+    <span>{{product.price}}</span>
+    <!-- data-add: pressing this adds the product -->
+    <button data-add>{{button}}</button>
+  </div>
+</div>
+```
+
+The size picker is added for you.
+
+<Callout type="warning" title="Don't leave out the button">
+If your HTML has no button to add a product, shoppers see the standard design instead. A gift can't be turned on without it. The free-shipping bar is the exception: it works without products.
+</Callout>
+
+## Attributes
+
+| Offer | Attribute | Put it on |
+| --- | --- | --- |
+| **Cart, popup, bought together, free-shipping bar** | `data-product` | The part to repeat for each product |
+| | `data-add` | The button that adds it to the cart |
+| **Popup** | `data-close` | Anything that closes the popup |
+| **Gift** | `data-gift` | The part to repeat for each gift |
+| | `data-gift-add` | The button that adds it |
+| **Bundle** | `data-step` | The part to repeat for each step |
+| | `data-product` | The part to repeat for each product |
+| | `data-add` | The button that puts a product in the bundle |
+| | `data-panel` | The part that shows what's been picked |
+| | `data-slot` | Inside the panel: the part to repeat for each item |
+| | `data-remove` | Inside a slot: what takes the item out |
+| | `data-checkout` | Inside the panel: the button that adds the bundle to the cart |
+
+A bundle needs `data-add` inside `data-product`, and `data-checkout` inside `data-panel`.
+
+## Variables
+
+| Offer | Variables |
+| --- | --- |
+| **Cart, bought together** | `{{heading}}` `{{button}}` |
+| **Popup** | `{{heading}}` `{{subheading}}` `{{button}}` |
+| **Free-shipping bar** | `{{message}}` `{{amount}}` `{{goal}}` `{{percent}}` `{{heading}}` `{{button}}` |
+| **All of the above, for each product** | `{{product.title}}` `{{product.image}}` `{{product.price}}` `{{product.url}}` |
+| **Gift** | `{{heading}}` `{{button}}` `{{min_spend}}` `{{min_items}}` `{{note}}` |
+| **Gift, for each gift** | `{{gift.title}}` `{{gift.variant}}` `{{gift.image}}` `{{gift.price}}` `{{gift.url}}` |
+
+A bundle has more. They're all listed under the code in the editor, with what each one means.
+
+**For a progress bar**, use `var(--progress)` as the width in your CSS. It works in the free-shipping bar and the bundle panel.
+
+## Good to know
+
+- **Your CSS affects the whole page.** Start every rule with a class of your own, such as `.my-cart`.
+- Scripts, forms and embedded pages are removed.
+- The HTML and the CSS can each have 10,000 characters.
+- The cart drawer and cart page share the same code.
+- The preview doesn't show your theme's font and colors.

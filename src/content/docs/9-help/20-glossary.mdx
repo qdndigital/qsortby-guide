@@ -1,42 +1,58 @@
 ---
-title: "Glossary — every term, in the app's own words"
-description: "Surface, recipe, velocity, trend, slot, audience, Goes with, influenced revenue, padded, snapshot, intent — defined in the same words the interface uses, because a glossary that renames things is worse than none."
-updated: 2026-11-20
+title: "Glossary"
+description: "What the words in QSortby mean."
+updated: 2026-12-07
 ---
 
-Every term the app uses, in the app's own words. If a word here disagrees with a screen, the screen is wrong and we want to know.
+## Sorting
 
-| Term | Meaning |
+| Word | Meaning |
 | --- | --- |
-| **Surface** | Any place on your storefront whose order QSortby decides — a collection page, or a theme block. |
-| **Recipe** | A ranking formula with a name. It decides order only — never prices, products or collection membership. Six are offered; twelve **criteria** sit behind them. |
-| **Criteria** | The twelve things a collection can be ranked by — best selling, top revenue, most profitable, customer favorites, trending, trending now, selling fast, newest, top rated, engagement, personalize, your own formula. |
-| **Window** | The period a recipe counts. Rolling (the last N days or hours), period (a fixed calendar span) or snapshot (frozen at a moment). Four criteria ignore it, and the app says which. |
-| **Velocity** | Units sold in the chosen window. This is what "best seller" means here. |
-| **Trend** | Rate of change in sales, not the total. |
-| **Sales floor** | What stops a jump from one unit to three winning Trending now or Profit first: a product well below the best seller's sales keeps its rank but has its score damped. |
-| **Snapshot** | The exact order produced by one sort, kept so it can be restored or explained. The first one is the order before QSortby. |
-| **Test mode** | A state in which a collection keeps computing its order on schedule and publishes nothing to the real collection. |
-| **Preview collection** | The temporary `QSortby - … - Test` collection test mode can publish, so you see the tested order in your own theme. It deletes itself. |
-| **Slot** | A position in a feed row; the For You and Best Sellers blocks report clicks and add-to-carts per slot. Personalization rewrites a surface's whole order, never some slots of it. |
-| **Rule** (personalization) | Groups of shoppers, each with its own order of priorities. Exactly one is published at a time. |
-| **Group** | A set of shoppers selected by AND-ed conditions. Anyone matching no group falls through to *Everyone else*. |
-| **Audience** | A group of shoppers computed from your store's own behaviour. |
-| **Signal** | One of the twelve things a group's priorities can weigh — recently viewed, top sellers, bought together, intent match and so on. |
-| **Why this order** | The real ranker's order for one group, with the per-signal arithmetic that produced it. |
-| **Goes with** | A rule that keeps related products adjacent after ranking. Written once and used by as many collections as you like; a collection can apply several, and one can be switched off on a collection without changing the rule anywhere else. |
-| **Set** | Products a Goes-with rule has grouped, which travel together in a sorted collection. |
-| **Anchor · partner** | In a *Bring company to a product* rule, the anchor keeps its position and partners move to it. |
-| **Padded** | A suggestion slot filled by a best seller because there was not enough co-purchase data to pair honestly. Always labelled, and never counted back as evidence that the pair was real. |
-| **Touch point** | One of the six places an upsell offer can appear: cart drawer, free-shipping bar, Frequently bought together, thank-you page, popup, in-checkout. |
-| **Offer** | One configured upsell at one touch point. A touch point can hold several, up to what your plan includes. |
-| **Display rule** | An IF / AND / THEN condition that narrows who sees an offer. It never widens: an offer with no rule is seen by everyone. |
-| **Anchor** (upsell) | A CSS selector and position telling an offer or bar where to attach on a theme QSortby does not know. |
-| **Influenced revenue** | Orders containing a product QSortby served in that session. Last-touch, thirty-minute window. Influence, not proven cause. |
-| **Directional** | A reading the app does not treat as a final verdict — for example an intent test split by what shoppers came for, or a test created before experiments counted shoppers. Never "proven". |
-| **Arm** | One side of an experiment. A visitor always stays in the same arm. |
-| **Intent** | The one thing the app infers about a shopper: what they came for — treating themselves, replacing something, buying a gift, browsing, close to buying. Read from how the visit behaves. |
-| **Intent AI** | The layer that reads intent and, where applied, nudges orders and offers toward products tagged for it. Shadow on Pro (reads, reports), applied on Growth. |
-| **Reverse trial** | The 10 days after install on which every store runs on the Growth feature set, before settling onto Free. Separate from the 7-day trial on the first paid plan. |
-| **Theme app embed** | The switch in your theme editor that lets QSortby see your storefront and render its blocks and offers. Everything behaviour-based depends on it. |
-| **Reading your store** | The order and product import that runs by itself after install, and the screen that reports how far it has reached — opened from *Store data* in Home's Health panel. |
+| **Recipe** | The rule used to sort a collection, such as *Best selling*. See [all recipes](/docs/auto-sort/recipes). |
+| **Criteria** | Another word for what a collection is ranked by. |
+| **Time window** | The days QSortby counts, such as the last 30. |
+| **Surface** | A place where QSortby decides the product order: a collection or a theme block. |
+| **Snapshot** | A saved copy of an order, so you can go back. |
+| **Preview** | A look at the new product order before it goes live. |
+| **Test mode** | Holds changes until you approve them. |
+| **Rank tracker** | Shows where a product sat over the last 30 days. |
+| **Sort in groups** | Shows some kinds of products before others. |
+
+## Personalization
+
+| Word | Meaning |
+| --- | --- |
+| **Personalization rule** | Puts shoppers into groups, each with its own product order. |
+| **Group** | Shoppers who match the same conditions. |
+| **Signal** | A reason to move a product up, such as *Recently viewed*. |
+| **For You** | The block that shows each shopper their own list. |
+| **Intent** | Why a shopper came: browsing, buying a gift and so on. |
+| **Intent AI** | The feature that guesses a shopper's intent. |
+
+## Goes with and upsell
+
+| Word | Meaning |
+| --- | --- |
+| **Goes with** | Keeps related products next to each other. |
+| **Set** | Products that a Goes-with rule keeps together. |
+| **Anchor** (Goes with) | The main product that others move next to. |
+| **Partner** | A product that moves next to the anchor. |
+| **Offer** | Something that helps a shopper buy more: a suggestion, a gift or a bundle. |
+| **Gift with purchase** | A free product for shoppers who buy enough. |
+| **Bundle** | Several products a shopper picks for one deal. |
+| **Touch point** | A place an offer can show, such as the cart. |
+| **Display rule** | Decides which carts see an offer. |
+| **Anchor** (upsell) | The spot in your theme an offer attaches to. |
+| **Padded** | Filled up with other products because there weren't enough pairs. |
+
+## Results and setup
+
+| Word | Meaning |
+| --- | --- |
+| **Influenced revenue** | Money from orders QSortby had a part in. See [how it's counted](/docs/getting-started/home#influenced-revenue). |
+| **Experiment** | An A/B test: two versions, two groups of shoppers. |
+| **CTR** | Click-through rate: clicks divided by views. |
+| **Theme app embed** | The switch in your theme, called *Algorithm - Pixel*, that QSortby needs to work. |
+| **Theme block** | A QSortby section you add in the theme editor. |
+| **Metafield** | Extra information saved on a product in Shopify. |
+| **Reading your store** | The import of your products and orders. |

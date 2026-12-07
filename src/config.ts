@@ -40,12 +40,12 @@ export const PRESETS: Record<string, Preset> = {
 export const site = {
   preset: 'qsortby' as keyof typeof PRESETS, // ← the app this guide is for
   guideLabel: 'Guide',                       // tag next to the wordmark
-  tagline: 'Set up QSortby, learn how every recipe, rule and offer works, and get answers from the team that built it.',
+  tagline: 'Set up QSortby, sort your collections, and find answers fast.',
   homeUrl: 'https://qsortby.com',            // website link in the header
   demoLabel: 'qsortby.com',
   appStoreUrl: 'https://apps.shopify.com/qsortby',
   pricingUrl: 'https://qsortby.com/pricing',
-  supportEmail: 'support@qsortby.com',
+  supportEmail: 'hello@qdn.vn',
   responseTime: 'one business day',
   // Optional overrides (uncomment to customise a preset):
   // brand: 'My App',

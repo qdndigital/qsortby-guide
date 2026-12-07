@@ -1,33 +1,53 @@
 ---
-title: "Set the time window & keep it fresh"
-description: "Choose which period the ranking looks at (rolling, period, or snapshot) and how often QSortby re-sorts and pushes the collection to Shopify."
-updated: 2026-11-20
+title: "Time window and schedule"
+description: "Choose which days count, and how often the collection re-sorts."
+updated: 2026-12-07
 ---
 import Callout from '../../../components/Callout.astro';
 import Video from '../../../components/Video.astro';
 
 <Video src="https://youtu.be/i3fDaXFOAEU" title="Auto-Sort – Time Window & Schedule: Keep Your Collections Fresh" />
 
-Two settings control how a collection stays current: the **window** (which time period the ranking measures — e.g. sales in the last 7 days) and the **schedule** (how often QSortby recomputes and pushes the order). You'll find both on a collection's **Setup** tab. (See the *Windows* explainer for rolling vs. period vs. snapshot — and note that Period and Snapshot only change the window for the **Best selling** rule.)
+- The **time window** decides which sales or activity QSortby counts. *Example: the last 30 days.*
+- The **schedule** decides how often it sorts again. *Example: every hour.*
 
-## 1. Open a collection's Setup tab
+Both are on the collection's **Setup** tab.
 
-![Open a collection's Setup tab](/assets/window-and-schedule/collections-window-step-01.png)
+## Choose the time window
 
-From **Collections**, click a collection to open it. The **Setup** tab is where you configure the ranking. The header shows its status (**Live**, **Paused**, or **Needs setup**) and a button to pause or resume smart sorting.
+Find **Use sales from**. Some recipes call it **Use activity from** or **Count launches from**.
 
-## 2. Pick the window
+| Type | What it counts | Example |
+| --- | --- | --- |
+| **Rolling** | The last days or hours, up to now | Last 7 days |
+| **Period** | The last finished day, week or month | Last week, Monday to Sunday |
+| **Snapshot** | Fixed dates that don't move | 20 to 30 November |
 
-![Pick the window](/assets/window-and-schedule/collections-window-step-02.png)
+**Use Rolling** unless you have a reason not to. Only **Best selling** follows Period and Snapshot exactly. Other recipes use the last 30 days instead.
 
-**Use sales from** sets the period the ranking measures. **Rolling** always looks back N hours/days from now (e.g. “last 7 days”). **Period** tracks the most recent completed hour, day, week or month (auto-rolls). **Snapshot** pins a fixed month, week or date range. Every rule honours Rolling; on Period and Snapshot, only Best selling is measured over the range you picked — the rest fall back to a rolling 30 days. Some rules have no window at all: Most profitable, Customer favorites and Personalize don't show this picker.
+How long should it be?
 
-<Callout type="note" title="On Free the shortest window is 7 days">
-Free pins a 7-day floor, so the short end of the picker is unavailable — you can still rank on 30 days or a year, just not on the last 24 hours. Every paid plan removes the floor, down to 1 hour. See [Plan limits](/docs/getting-started/plans-and-limits).
+- **7 days**: fast-changing, but needs plenty of orders.
+- **30 days**: a good choice for most stores.
+- **90 days**: steady. Good if you have few orders.
+
+<Callout type="note" title="Things to know">
+
+- On the **Free** plan, the shortest window is 7 days.
+- **Most profitable**, **Customer favorites** and **Personalize** have no time window.
+- Most recipes count whole days, so 36 hours becomes 2 days. Days start at midnight UTC.
+
 </Callout>
 
-## 3. Keep it updated automatically
+## Choose the schedule
 
-![Keep it updated automatically](/assets/window-and-schedule/collections-window-step-03.png)
+In the **Keep it updated** card:
 
-In the **Keep it updated** card, turn on **Update automatically** to let QSortby re-sort on a schedule (set **How often** — every 5, 15 or 30 minutes, every hour, every 6 hours, once a day, or a custom 5–1440 minutes; the **Re-sorts** column on the collection list rounds these to *on order*, *every 1h*, *every 6h* or *every day*). With **Push to Shopify automatically** on, each newly computed product order goes straight to your store; off, it's staged for you to review and push from the **Preview** tab. Use **Resync now** to recompute on demand.
+1. Turn on **Update automatically**.
+2. Choose **How often**: every 5, 15 or 30 minutes, every hour, every 6 hours, once a day, or your own number of minutes.
+3. Decide about **Push to Shopify automatically**:
+   - **On**: each new sort goes live by itself.
+   - **Off**: each new sort waits on the **Preview** tab until you push it.
+4. Press **Save**.
+
+To sort right now, press **Resync now**. If *Push to Shopify automatically* is off, the result waits on the **Preview** tab. Press **Push to Shopify** there to make it live.

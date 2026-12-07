@@ -1,39 +1,34 @@
 ---
-title: "Snapshots & restore — undo is a feature"
-description: "Every sort saves the exact order it produced, including the order before QSortby touched the collection. Compare any two, and restore one to your live storefront in a sentence that says plainly what it does."
-updated: 2026-11-20
+title: "Snapshots and restore"
+description: "Go back to any earlier product order, including the one before QSortby."
+updated: 2026-12-07
 ---
 import Callout from '../../../components/Callout.astro';
 import Video from '../../../components/Video.astro';
 
 <Video src="https://youtu.be/QQstgi48NN0" title="Auto-Sort – Snapshots & Restore: Undo Any Sort Change Easily" />
 
-Every sort QSortby writes **saves the exact order it produced**, so any change can be undone or explained. The collection's **Snapshots** page — the **Snapshots** button at the top of the collection page — is where they live.
+Each time QSortby writes a new product order, it saves a copy called a **snapshot**. The first one is **The order before QSortby**. It's kept for as long as the collection is in QSortby.
 
-## What a snapshot holds
+To see them, open a collection and press **Snapshots** at the top.
 
-The full product order at that moment, the recipe and window that produced it, when it was written, and whether it reached Shopify. The very first entry is special: **The order before QSortby** — the order the collection had before the app ever touched it. It is kept for as long as the collection is in QSortby, so a store that tries the app for a month and decides against it can put everything back exactly.
+## Restore an earlier order
 
-How many are kept depends on your plan: 5 on Free, 50 on Starter, 200 on Pro and Growth. Older ones roll off the end; the *before QSortby* snapshot never does.
+1. Open **Snapshots** and pick the order you want.
+2. Press **Restore**.
+3. Keep **pause the schedule** ticked. Otherwise the next scheduled sort replaces the order you just restored.
+4. Confirm. Shoppers see it within a few minutes.
 
-## Compare
-
-Each row lists when the snapshot was **taken**, the **recipe** that produced it, and how far the order **moved** against the one before. Pick any two and the page shows the difference — **What changed** as a list of moves (which products climbed, fell, entered or left, and by how many places), or **Side by side** as the two full orders. It is the quickest way to answer "what did Tuesday's sort actually change".
-
-## Products that have moved on
-
-A restore puts back an **order, not a membership**. Products you have removed from the collection since are not brought back, and products you have added since are not hidden — they go to the end, because where you would want them is not something a restore can know. You are told both counts afterwards; a restore that quietly dropped nine products is one you would otherwise discover from your storefront.
-
-## Restore
-
-**Restore this order to your storefront?** does exactly what it says: the chosen order is written back to Shopify as the collection's live order, and the restore is recorded in the collection's history as *Restored from a snapshot*.
-
-<Callout type="warning" title="Restoring writes to your live storefront">
-Shoppers see the restored order within a few minutes. The dialog says so, and it also offers to **pause the schedule, so nothing re-sorts over this** — it is ticked by default, because otherwise the next scheduled sort replaces the restored order; clear it only if you are restoring to look rather than to keep.
+<Callout type="note" title="Restoring changes the order only">
+Products you removed since then don't come back. Products you added since then go to the end.
 </Callout>
 
-Restoring is **switched off** while the collection is in [test mode](/docs/auto-sort/test-mode-and-preview), because in test mode QSortby writes nothing to Shopify. The page says so in a sentence — turn test mode off, or apply the test, then restore — rather than greying the button out silently.
+You can't restore while the collection is in [test mode](/docs/auto-sort/test-mode-and-preview). Turn test mode off first.
 
-## Scheduled, but nothing is published
+## Compare two orders
 
-A collection can be on a schedule with nothing yet written to Shopify — a brand-new one still filling, or one whose pushes are staged for approval. The Snapshots page says so in those words, so an empty list reads as "nothing has happened yet" rather than "something is missing".
+Pick two snapshots. **What changed** lists the products that moved up, moved down, joined or left. **Side by side** shows both orders.
+
+## How many are kept
+
+Free keeps 5 per collection, Starter 50, Pro and Growth 200. The oldest are removed first.

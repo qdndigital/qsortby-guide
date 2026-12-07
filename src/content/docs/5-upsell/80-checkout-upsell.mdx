@@ -1,40 +1,31 @@
 ---
 title: "In-checkout upsell"
-description: "An offer inside checkout itself, before payment, so an accepted item joins the same order instead of starting a new one. Shopify Plus only."
-updated: 2026-11-20
+description: "Let shoppers add one more product before they pay. Shopify Plus only."
+updated: 2026-12-07
 ---
 import Callout from '../../../components/Callout.astro';
 import Video from '../../../components/Video.astro';
 
 <Video src="https://youtu.be/-RXqomVM1Vg" title="Upsell – In-Checkout Upsell: Let Shoppers Add to the Same Order" />
 
-This is the only surface where an accepted offer joins the **same** order. It runs inside checkout, before payment, so the shopper adds an item without a second transaction, a second shipping charge, or a second decision to buy.
+This offer appears inside checkout, before payment. The product joins the **same order**.
 
-Included on **Growth**. (Every new install runs on the Growth feature set for its first 10 days — see [Your first 10 days](/docs/getting-started/reverse-trial).)
+**Plan:** Growth.
 
-<Callout type="warning" title="Shopify Plus only — and nothing in QSortby can change that">
-Shopify restricts pre-payment checkout extensions to Plus stores. On any other plan the extension simply won't render, no matter how the widget is configured. If your checkout looks unchanged after switching this on, that's almost always the reason.
+<Callout type="warning" title="You also need Shopify Plus">
+Shopify only allows this on Plus stores. On other Shopify plans it won't show.
 </Callout>
 
-## Before it can show
+## Set it up
 
-The QSortby checkout extension has to be added to your checkout in the Shopify **checkout editor** — switching the widget on in QSortby arms it, but the block still has to be placed where you want it to appear.
+1. Go to **Upsell** and press **Set up** next to **In-checkout**.
+2. Choose **Rank by** and a time window. You can't pick products by hand here.
+3. Choose how many to show (1 to 3) and write a heading. We suggest **1**, so checkout stays simple.
+4. Switch it on.
+5. In Shopify's **checkout editor**, add the QSortby block where you want it.
 
-## Settings
+## Good to know
 
-- **Rank by / window** — best sellers, trending, most profitable, top revenue or newest. Automatic only: checkout has no hand-picked mode.
-- **Products to consider** — up to 4, default 2.
-- **Offers to show** — 1 to 3, **defaulting to 1**.
-- **Heading** — defaults to *"Add to your order"*.
-
-## Why the default is one offer
-
-Checkout is the most abandonment-sensitive step in the whole funnel. An extra offer here doesn't cost you a page view, it costs you the order you had almost closed. So showing more than one is a choice you make deliberately, not something you inherit from a default.
-
-The same reasoning caps the rank list at four rather than ten: the extras exist as backups if a lead pick turns out to be unavailable in that shopper's checkout, not as a wall of suggestions.
-
-## What it never suggests
-
-Anything already in the checkout. Offering a shopper something they're in the middle of buying is the one thing this surface must not do.
-
-One checkout upsell serves at a time; if you create several, setting one live pauses the others. It renders inside Shopify checkout, not your theme, so it can't be tested on a preview theme — preview it from Shopify's checkout editor.
+- It never suggests a product that's already in the checkout.
+- Only one in-checkout offer can be on at a time.
+- To preview it, use Shopify's checkout editor.

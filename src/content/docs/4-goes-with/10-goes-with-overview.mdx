@@ -1,42 +1,39 @@
 ---
-title: "Goes with — keep related products next to each other"
-description: "A Goes-with rule keeps related products adjacent after ranking: a candle ranked 2nd and its refill ranked 37th end up side by side, without changing which one ranks first. Written once, used by as many collections as you like."
-updated: 2026-11-20
+title: "What Goes with does"
+description: "Keep products that belong together next to each other."
+updated: 2026-12-07
 ---
 import Callout from '../../../components/Callout.astro';
 import Video from '../../../components/Video.astro';
 
 <Video src="https://youtu.be/i9VAZfMKF_Q" title="Goes With – Keep Related Products Next to Each Other" />
 
-Ranking answers *what sells*. It does not know that the refill belongs beside the candle, or that the trousers complete the shirt — so a sort that is right about every product individually can still scatter a set across the page. **Goes with** fixes that: a rule keeps related products **adjacent after ranking**, without changing which one ranks first.
+Sorting by sales can split up products that belong together. A **Goes-with rule** puts them back side by side.
 
-A candle ranked 2nd and its refill ranked 37th end up next to each other, at the candle's position. The order the recipe decided is kept; the set is just gathered.
+*Example: a candle is number 2 and its refill is number 37. With a Goes-with rule, the refill moves up to sit next to the candle.*
 
-## Where it lives, and what it reaches
+Goes with never adds or removes products. It only moves them.
 
-**Auto-sort → Goes with** lists your rules. A rule is **written once** and pointed at from as many collections as you like; editing it changes every collection pointing at it, and the table says how many. Switching a rule off on one collection changes nothing anywhere else.
+## Where it works
 
-A rule reaches two places:
+- **In a sorted collection**: paired products sit next to each other. Every plan.
+- **On product pages**: the **Goes With** [theme block](/docs/auto-sort/theme-blocks) shows a product's partners. Starter and up.
 
-- **A sorted collection's order**, where it gathers sets after the recipe has ranked.
-- **The Goes-with rail on a product page** — a [theme block](/docs/auto-sort/theme-blocks) that shows a product's partners, from **Starter** (see Plans below). Some rule types reach only one of the two; each page below says which.
+Building your own theme section? See [Use Goes-with pairs in your theme](/docs/goes-with/publish-to-metafields).
 
-Nothing in a rule ever changes what is **in** a collection. A Goes-with rule only moves products next to each other once the ranking has decided the order.
+## Get started
 
-## Start from a suggestion, or write your own
+1. Go to **Auto-sort → Goes with**.
+2. Look at the **suggestions**. Each one says what it's based on: real orders, your catalogue, product names, or a guess. Trust the ones based on real orders most.
+3. Accept a suggestion, or [write your own rule](/docs/goes-with/write-a-rule).
+4. Use the rule on a collection.
 
-The Goes-with tab offers **suggestions** drawn from your store — pairs that show up in the same orders, or products whose names and attributes say they belong together. Every suggestion says **how much it is worth trusting**: built from real orders, from a scan of your own catalogue, from names alone, or a guess. Take one, or write a rule from scratch; either way you end up in the same editor. See [Write a Goes-with rule](/docs/goes-with/write-a-rule).
+You can use one rule on many collections. If you edit it, all of them change at their next sort. You can switch it off on one collection without affecting the others.
 
-<Callout type="note" title="A rule built from orders never re-resolves on its own">
-That is deliberate. A rule you accepted from co-purchase data is a decision you made, and the app will not quietly change it under you when the orders shift. Instead, the **drift note** on the rule tells you when the orders behind it have gone quiet, and **Refresh** re-runs the detector and shows you the difference before anything is written. The one exception is a **Bought together** line, which updates product-page partners from your orders on its own — see [Write a Goes-with rule](/docs/goes-with/write-a-rule).
+## Keeping a rule up to date
+
+A rule based on orders doesn't change by itself. If shoppers stop buying those products together, the rule shows a note. Press **Refresh** to see what would change, then confirm.
+
+<Callout type="note" title="One exception">
+A rule line set to **Bought together** updates by itself, on product pages only.
 </Callout>
-
-## Plans
-
-Every plan can write Goes-with rules and apply them to a sorted collection's order. Showing pairs on the storefront's product pages starts on **Starter**: below it the Goes-with rail shows nothing, and **publishing** the pairs to your products as metafields — so your theme or another app can render them without calling QSortby — is not available. See [Publish to a product metafield](/docs/goes-with/publish-to-metafields).
-
-## Glossary, briefly
-
-- **Set** — products a rule has grouped, which travel together in a sorted collection.
-- **Anchor / partner** — in a *Bring company to a product* rule, the anchor keeps its position and partners move to it.
-- **Padded** — a slot filled by a best seller because there was not enough co-purchase data to pair honestly. Always labelled, and never counted back as evidence that the pair was real.
