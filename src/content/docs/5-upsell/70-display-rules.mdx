@@ -1,45 +1,47 @@
 ---
 title: "Display rules"
-description: "Reusable AND/OR conditions that decide when an upsell shows — cart over $50, contains something from a collection, carries a tag, comes from a vendor."
-updated: 2026-11-20
+description: "Choose which shoppers see a cart offer or popup."
+updated: 2026-12-07
 ---
 import Callout from '../../../components/Callout.astro';
 import Video from '../../../components/Video.astro';
 
 <Video src="https://youtu.be/PasU17OUfmY" title="Upsell – Display Rules: Show an Upsell Offer Only When It Fits" />
 
-A rule is a reusable condition you build once and attach to an upsell. An upsell with no rule shows unconditionally; attaching one turns it into "show this **only when**…".
+A **display rule** shows an offer only when the cart matches. *Example: only when the cart is over $80.*
 
-Rules live in the **Display rules** section of the Upsell page, and a rule reads as a sentence — IF / AND / THEN. Check its **Who matches right now** panel — what share of your recent orders the rule would have matched — before you attach one; a rule reaches the cart drawer and the popup, and nothing else. Included from **Pro**. (Every new install runs on the Growth feature set for its first 10 days — see [Your first 10 days](/docs/getting-started/reverse-trial).)
+Display rules work with the **cart drawer** and the **popup**.
 
-## Building one
+**Plan:** Pro and up.
 
-A rule is made of **condition groups**. Conditions inside a group combine with **AND** (all must hold); the groups themselves combine with **OR** (any group can match). That's enough to express things like:
+## Create a rule
 
-> *cart total over $80* **AND** *contains something from /sale*
-> **OR**
-> *cart contains something from the vendor "Aesop"*
+1. Go to **Upsell** and find **Display rules**.
+2. Create a rule and add conditions. You can check:
+   - the **cart total**: over or under an amount
+   - what's **in the cart**: a product, collection, vendor, product type or tag
+3. Look at **Who matches right now**. It shows how many of your recent orders would have matched.
+4. **Publish** the rule.
 
-Conditions look at **cart total** — over or under an amount — and at what's in the cart: specific **products**, a **collection**, a **vendor**, a **product type**, or a **tag**. Each of those five is a "contains" or "doesn't contain" check. One rule holds up to ten groups of ten conditions, which is far more than any real targeting case needs.
+## Combine conditions
 
-<Callout type="note" title="Tag conditions cost a little more">
-Reading tags means the storefront has to fetch each cart product's tags. QSortby only pays that cost when a rule actually uses a tag condition — so build with tags freely, just know that a rule without them is slightly lighter.
+- Conditions in the **same group** must **all** be true.
+- If you have **several groups**, only **one** needs to be true.
+
+*Example: show the offer when*
+
+| Group 1 | or | Group 2 |
+| --- | --- | --- |
+| Cart is over $80 **and** has something from *Sale* | | Cart has something from vendor *Aesop* |
+
+## Use a rule
+
+1. Open the cart or popup offer.
+2. Under **Rule**, choose your rule.
+3. Save.
+
+An offer can have one rule. A rule can be used by many offers.
+
+<Callout type="warning" title="Be careful when removing a rule">
+**Deleting** a rule shows the offer to **everyone**. **Unpublishing** a rule shows the offer to **no one**, until you publish it again or remove it from the offer.
 </Callout>
-
-## Attaching a rule
-
-Open the upsell, find **Rule**, and pick one. **One rule per upsell** — a rule carries its own trigger and conditions, so two of them on one widget would leave no defensible answer to "when does this fire?". If you need more logic, add another condition group to the rule itself.
-
-The same rule can gate **several** upsells, which is the direction that's actually useful: define "high-value cart" once and use it on several cart drawer offers and popups. On a popup the rule also sets the trigger, replacing the popup's own.
-
-## Draft and published
-
-A rule has to be **Published** to gate anything. Only published rules appear in the picker.
-
-If you unpublish a rule that's already attached, the upsell it was gating **stays gated** — it doesn't quietly open up to everyone; it shows to no one until the rule is published again or detached. The editor flags the situation so you can publish the rule again or pick a different one. Silently widening who sees an offer would be the worse failure of the two.
-
-## After a plan change
-
-If you move to a plan without the rule engine, the rules you already have **keep working** — they're still evaluated on every shopper, exactly as before.
-
-What you lose is the ability to add more: you can't create a new rule or attach one that isn't already attached. Editing, detaching and deleting stay available, so you're never stuck with gating you can't change. The rule picker narrows to *"None"* plus whatever that upsell already carries.

@@ -1,54 +1,59 @@
 ---
-title: "AI connections — Claude and ChatGPT on your QSortby data"
-description: "Connect your own Claude or ChatGPT account to QSortby. The assistant can answer questions about your store's QSortby data — and, where you allow it, set up collections, rules and offers as drafts for you to review. It never sees customer personal data and never changes anything live."
-updated: 2026-11-20
+title: "AI connections"
+description: "Ask Claude or ChatGPT about your store's QSortby data."
+updated: 2026-12-07
 ---
 import Callout from '../../../components/Callout.astro';
 import Video from '../../../components/Video.astro';
 
 <Video src="https://youtu.be/Azk1_gtPkCI" title="Settings – AI Connections: Use Claude & ChatGPT on Your QSortby Data" />
 
-**Settings → AI connections** lets an AI assistant you already use read your store's QSortby data over **MCP**, the open connector standard Claude and ChatGPT both speak. You ask the assistant in plain words; it asks QSortby; QSortby answers with the same honesty rules as its own screens. Pro and Growth; rolling out, so the tab may say *QSortby has not opened AI connections yet* for a while — you can still set who may connect.
+Connect your own Claude or ChatGPT account, then ask questions such as *"Which products are falling this week?"*
 
-## What an assistant can read
+**Plan:** Pro and up. This feature is being rolled out. If the tab says it isn't open yet, please check back later.
 
-The same things you can read in the app, through eight tools:
+## Connect it
 
-- your **collections** and how each is sorted;
-- **why products rank** where they do;
-- **influenced revenue**, with the same last-touch caveat the app prints;
-- products **moving up or down**;
-- your **experiments** and their verdicts;
-- **what shoppers came for** — the intent mix.
+1. Go to **Settings → AI connections** and copy your connector address.
+2. Add it to your assistant:
+   - **Claude**: add it as a **custom connector**.
+   - **ChatGPT**: add it in **developer mode**.
+3. Sign in to your Shopify store when asked.
+4. Confirm.
 
-It never sees customer personal data: the tools answer with aggregates and product-level facts, and every answer is a fixed allowlist of fields, so a question phrased cleverly cannot pull out more than the screen would show.
+The connection now appears in your list. To remove it, press **Revoke**.
 
-## What an assistant can set up
+## What it can see
 
-Where the store allows it, the assistant can also prepare things **for you to review** — never anything live. It needs both the store-wide policy below and the connection's own switch in its row, **Read only · Allow changes**, which starts off and only the store owner can turn on:
+- your collections and how they're sorted
+- why products rank where they do
+- influenced revenue
+- products going up or down
+- your A/B tests
+- why shoppers came
 
-- **collections**, created in [test mode](/docs/auto-sort/test-mode-and-preview) — empty in Shopify, with nothing sorted onto them until you apply the test (not personalized collections);
-- **personalization rules**, as drafts;
-- **Goes-with rules**, switched off;
-- **upsell offers**, created and configured but switched off.
+It can't see your customers' personal details.
 
-The assistant shows you each of these and waits for your go-ahead in the chat; nothing it sets up is used on your storefront until you publish or apply it. It can also **ask to start or stop an A/B test** — those do not run at once: they wait under *Waiting for your approval* on the AI connections tab, with **Approve** and **Reject** beside each, for up to 24 hours, until someone allowed to make changes approves.
+## Let it set things up (optional)
 
-## Connecting
+By default, an assistant can only **read**. The store owner can choose **Allow changes** for a connection. It can then prepare:
 
-Each store has its own connector address, shown on the tab. Add it to Claude as a **custom connector**, or to ChatGPT in **developer mode**; the assistant sends you to sign in to your Shopify store, QSortby checks that you are allowed to connect, and you confirm what the assistant may do. The connection then appears in the list with the name the assistant gave it and who connected it, and **Revoke** disconnects it.
+- collections, in test mode
+- personalization rules, as drafts
+- Goes-with rules, switched off
+- upsell offers, switched off (not gifts or bundles)
 
-## Who may connect, and who may let it write
+**Nothing goes live until you turn it on yourself.** It can also ask to start or stop an A/B test. You have 24 hours to **Approve** or **Reject** under **Waiting for your approval**.
 
-Two policies, both changeable **only by the store owner**:
+## Choose who can use it
 
-- **Who may connect an assistant** — only the store owner; the owner and staff; or the owner, staff and collaborator accounts. Narrowing it disconnects anyone it no longer allows.
-- **Who may let an assistant make changes** — no one (assistants only read); only when the store owner connected it; when the owner or staff connected it; or when the owner, staff or a collaborator connected it. It applies to the next change an assistant tries; existing connections stay connected.
+Only the store owner can change these:
 
-<Callout type="note" title="Why the defaults are tight">
-A connection is a standing permission, and a read-only one is harmless at worst. Writing — even as drafts — is owner-only by default because an assistant that drafts twenty collections overnight is a cleanup job, and the person who pays for the store should be the one who opened that door.
+| Setting | What it decides |
+| --- | --- |
+| **Who may connect an assistant** | The owner only; the owner and staff; or collaborators too. |
+| **Who may let an assistant make changes** | No one; the owner; staff; or collaborators too. |
+
+<Callout type="note">
+If you uninstall QSortby or your plan no longer includes this, all connections stop working.
 </Callout>
-
-## What it cannot do
-
-Change anything live. Read another store. See a shopper's email or name. Be connected by an account the policy does not allow. If the plan stops including it, or the app is uninstalled, every connection is refused from that moment — the gate fails closed.

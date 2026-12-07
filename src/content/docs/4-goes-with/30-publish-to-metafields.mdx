@@ -1,34 +1,47 @@
 ---
-title: "Publish Goes-with sets to a product metafield"
-description: "Write each rule's sets onto your products in Shopify — qsortby.pairwith plus a product list per rule — so your theme can render them in Liquid without calling QSortby. Off until you turn it on; switching it off removes what it wrote."
-updated: 2026-11-20
+title: "Use Goes-with pairs in your theme"
+description: "Save your pairs on each product in Shopify, for your theme or a developer to use."
+updated: 2026-12-07
 ---
 import Callout from '../../../components/Callout.astro';
 import Video from '../../../components/Video.astro';
 
 <Video src="https://youtu.be/wXlDYXRKzNo" title="Goes With – Publish &quot;Goes With&quot; Sets to a Product Metafield" />
 
-A rule on its own lives inside QSortby. **Publish to a product metafield** writes its sets onto each product in Shopify, so your theme can show them without calling the app — and so another app that wants the pairs can read them. Available from **Starter**.
+**Publish to a product metafield** saves each product's partners in Shopify. Turn it on if:
 
-## What gets written
+- you use the **Goes With** block and want it to load faster, or
+- a developer is building a "Complete the look" section in your theme.
 
-Each product gets two things:
+**Plan:** Starter and up.
 
-- **`qsortby.pairwith`** — every set the product belongs to, with the rule's name and its partners' ids and handles.
-- **A product list per rule**, under a key made from the rule's handle — for a rule named *Complete the look*, `qsortby.pairwith_complete-the-look`. The Shopify admin shows a product list as product cards, and a theme section can loop over it and render the partners.
+## Turn it on
 
-In-stock partners are always listed first. Each rule has its own **Products from this rule** cap; **Products per rule** on the publish card is what a blank one falls back to, and left blank too, each rule uses its default — 5 for *Similar products* and *Bought together*, 50 otherwise. 50 is the most a rule can take, and one product's list holds at most 128, which is Shopify's limit.
+1. Go to **Auto-sort → Goes with** and open a rule.
+2. Find and switch on **Publish to a product metafield**.
+3. If you like, set **Products per rule** to limit how many partners are saved.
 
-## When it runs
+The first time can take a few minutes on a large store.
 
-Publishing runs in the background and is paced to Shopify's rate limit, so a large catalogue takes a few minutes the first time. After that the metafields are rewritten **when you save a rule**, **when a product's pairing fields change**, and **every night**. Stock changes do not trigger it on their own — **Publish now** writes them straight away.
+## When it updates
 
-<Callout type="warning" title="Turning it off removes the values it wrote">
-The switch is off until you turn it on, and switching it back off clears every value QSortby wrote. The same happens when your plan stops including it, so your theme never renders a list that has stopped updating. Changes you make to these metafields in Shopify by hand are overwritten on the next publish.
+- when you save a rule
+- when a product detail used for pairing changes
+- every night
+
+To update stock changes now, press **Publish now**.
+
+<Callout type="warning" title="Turning it off removes the data">
+If you switch it off, or move to a plan without it, QSortby deletes what it saved. If you edit these metafields by hand, QSortby overwrites them.
 </Callout>
 
-## Who reads it
+## For developers
 
-- **QSortby's own Goes-with theme block** reads this metafield first, and asks the app only until it has been written — so publishing also makes the rail faster.
-- **Your theme**, when it draws its own "Complete the look" section in Liquid.
-- **Settings → Storefront data** (Pro and Growth), a separate feature that can also write a product's top ten *goes-with* partners into `qsortby.related_goes_with` alongside bought-, added- and viewed-together and similar lists. It does not need this publish switch: the goes-with list is filled on any plan that can show Goes-with on the storefront, once at least one Goes-with rule is switched on. See [Storefront data](/docs/settings/storefront-data).
+| Metafield | Contains |
+| --- | --- |
+| `qsortby.pairwith` | Every set the product is in: rule name, partner ids and handles. |
+| `qsortby.pairwith_<rule-handle>` | A product list for one rule. *Complete the look* becomes `qsortby.pairwith_complete-the-look`. |
+
+In-stock products come first. A rule gives 50 products by default, or 5 for *Similar products* and *Bought together*. The most is 50 per rule and 128 per product.
+
+For other lists, such as bought or viewed together, see [Storefront data](/docs/settings/storefront-data).

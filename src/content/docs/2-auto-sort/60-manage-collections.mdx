@@ -1,0 +1,51 @@
+---
+title: "Manage your collections"
+description: "Read the collection list, change many at once, and pause or resume."
+updated: 2026-12-07
+---
+import Callout from '../../../components/Callout.astro';
+import Video from '../../../components/Video.astro';
+
+<Video src="https://youtu.be/l1jaNEJpld0" title="Auto-Sort – Manage Collections: Statuses, Filters & Batch Recipes" />
+
+**Auto-sort → Collections** lists all your collections. Use **Search**, **Source** and **Status** to find one. To bring in collections you just made in Shopify, press **Sync collections**.
+
+## What each status means
+
+| Status | Meaning | What to do |
+| --- | --- | --- |
+| **Live** | QSortby keeps it sorted. The time shows the last sort. | Nothing. |
+| **Needs setup** | Nothing is running yet. | Open it and pick a recipe. |
+| **Paused** | It has a recipe, but automatic updates are off. | Open it and press **Resume smart sort**. |
+| **Test mode** | Changes are held back. | [Apply or turn off test mode](/docs/auto-sort/test-mode-and-preview). |
+| **Over plan limit** / **No slots left** | Your plan allows fewer collections. | Upgrade, or stop sorting another one. |
+| **Archived** | The collection is no longer in use. | Nothing. |
+| **Deleted in Shopify** | The collection no longer exists in Shopify. | Open it to see your options. |
+
+You may also see a label next to the name:
+
+- **Waiting to publish**: a new sort is ready on the [Preview tab](/docs/auto-sort/test-mode-and-preview).
+- **Changed in Shopify**: someone edited it, so QSortby paused. See [what to do](/docs/auto-sort/changed-in-shopify).
+
+## Change many collections at once
+
+1. Tick the collections.
+2. Press **Apply a recipe**.
+3. Choose a recipe and a time window.
+4. Check the list. The current setting is shown next to each one. Untick any you want to leave alone.
+5. Confirm.
+
+Schedules, product limits and Goes-with rules stay the same. Each collection uses the new recipe at its next sort.
+
+## Pause or resume one collection
+
+Open it and press **Pause smart sort** or **Resume smart sort** at the top.
+
+## Keep a product out
+
+- **Out of everything:** add it to **Excluded products** in **Settings → Product data & AI**.
+- **Out of one collection:** use that collection's own excluded list.
+
+<Callout type="note">
+In your own Shopify collections, QSortby never removes a product. Excluding works for collections that QSortby fills.
+</Callout>

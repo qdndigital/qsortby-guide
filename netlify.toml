@@ -60,7 +60,7 @@
   status = 301
 [[redirects]]
   from = "/docs/personalization/the-ten-signals"
-  to = "/docs/personalization/the-twelve-signals"
+  to = "/docs/personalization/signals"
   status = 301
 [[redirects]]
   from = "/docs/analytics/analytics-overview"
@@ -77,4 +77,38 @@
 [[redirects]]
   from = "/docs/upsell/emotional-suggest"
   to = "/docs/upsell/intent-suggest"
+  status = 301
+
+# 2026-12 guide rewrite: merged and renamed pages. Specific pages first; the catch-all is last.
+[[redirects]]
+  from = "/docs/getting-started/reverse-trial"
+  to = "/docs/getting-started/plans-and-limits"
+  status = 301
+[[redirects]]
+  from = "/docs/getting-started/check-what-it-did"
+  to = "/docs/auto-sort/test-mode-and-preview"
+  status = 301
+[[redirects]]
+  from = "/docs/auto-sort/the-six-recipes"
+  to = "/docs/auto-sort/recipes"
+  status = 301
+[[redirects]]
+  from = "/docs/personalization/the-twelve-signals"
+  to = "/docs/personalization/signals"
+  status = 301
+[[redirects]]
+  from = "/docs/how-it-works/ranking-windows"
+  to = "/docs/auto-sort/window-and-schedule"
+  status = 301
+[[redirects]]
+  from = "/docs/how-it-works/ranking-personalize"
+  to = "/docs/personalization/for-you-collections"
+  status = 301
+[[redirects]]
+  from = "/docs/how-it-works/segment-matching"
+  to = "/docs/personalization/create-a-rule"
+  status = 301
+[[redirects]]
+  from = "/docs/how-it-works/*"
+  to = "/docs/auto-sort/recipes"
   status = 301

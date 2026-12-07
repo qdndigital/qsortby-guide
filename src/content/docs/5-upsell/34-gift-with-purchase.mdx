@@ -1,0 +1,88 @@
+---
+title: "Gift with purchase"
+description: "Give shoppers a free product when they buy enough."
+updated: 2026-12-07
+---
+import Callout from '../../../components/Callout.astro';
+
+Shoppers who buy enough can add a free gift to their cart. *Example: spend $100, or buy 3 items, and get a free travel candle.*
+
+Shopify makes the gift free, so it stays free at checkout.
+
+**Plan:** Pro and up.
+
+## Before you start
+
+For each product you want to give away, open it in Shopify and check that:
+
+- **Track quantity** is on.
+- **Continue selling when out of stock** is off.
+- It's published to your online store.
+- It isn't a gift card, and isn't sold only as a subscription.
+
+QSortby checks these when you turn the offer on. The first two make sure gifts stop when you run out.
+
+## Set it up
+
+1. Go to **Upsell** and press **Set up** next to **Gift with purchase**.
+2. Enter a **Minimum spend**, a **Minimum number of items**, or both. With both, the cart must meet both.
+3. Press **Choose gifts** and pick one. If you pick several (up to 10), the shopper chooses one of them. Every size or color counts as one.
+4. Under **In the cart**, write a heading and button text.
+5. Set **Status** to **Live on your store** and press **Save**.
+6. If you see **Allow discounts**, press it and accept in Shopify. You only do this once.
+
+When the page says **Live in Shopify**, shoppers can get the gift.
+
+## What shoppers see
+
+1. They add products until they reach your minimum.
+2. A card appears in their cart.
+3. They press the button, and the gift is added for free.
+
+If they remove products and no longer qualify, QSortby takes the gift out of the cart.
+
+## What counts toward the minimum
+
+The gift itself, gift cards and free items don't count. A minimum spend is counted **before** discounts.
+
+You can also ask for certain products. Press **Choose products** or **Choose collections**:
+
+- With a **minimum spend**, the cart must reach it **and** hold at least one of those products.
+- With a **minimum number of items**, only those products are counted.
+
+<Callout type="warning" title="No minimum spend?">
+Then any item earns the gift, however cheap. Choose which products count, or add a minimum spend.
+</Callout>
+
+## Gifts and discount codes
+
+**Allow the gift together with discount codes** applies to every gift in your store.
+
+| Setting | What the shopper gets |
+| --- | --- |
+| **Off** (default) | The code or the gift, whichever saves more. |
+| **On** | Both, if the code is also set to combine with product discounts in Shopify. |
+
+<Callout type="warning" title="Before you turn this on">
+The minimum spend is counted before the code. With a 50% code, a $100 cart pays only $50 and still gets the gift.
+</Callout>
+
+## More than one gift offer
+
+You can have up to 10 live. A shopper gets **one** gift, even if they qualify for several.
+
+To let them get two, open an offer and tick the other one under **Can be given together with**.
+
+## If the gift doesn't show
+
+1. **Does the page say Live in Shopify?** If not, press the button in the yellow message.
+2. **Is the theme app embed on?** See [Setup](/docs/getting-started/setup), step 1.
+3. **Is the gift in stock?**
+4. **Are you paying in your store's own currency?** Shoppers paying in another one don't get gifts. Business (B2B) buyers don't either.
+5. **Is your theme unusual?** Under **In the cart**, enter an [anchor](/docs/upsell/upsell-overview#if-an-offer-is-in-the-wrong-place).
+
+## Stop it
+
+Set **Status** to **Off** and save.
+
+You can also stop all gifts from the **Discounts** page in Shopify. QSortby won't turn them back on until you press **Start gifts again**.

@@ -1,59 +1,46 @@
 ---
-title: "Free-shipping progress bar"
-description: "Show how far a cart is from free shipping and suggest a product that actually closes the gap — not a $5 item against $40 missing."
-updated: 2026-11-20
+title: "Free-shipping bar"
+description: "Show shoppers how close they are to free shipping, and suggest something to get them there."
+updated: 2026-12-07
 ---
 import Callout from '../../../components/Callout.astro';
 import Video from '../../../components/Video.astro';
 
 <Video src="https://youtu.be/PwBF6n-X9qY" title="Upsell – Free-Shipping Bar: Show the Gap & Suggest What Closes It" />
 
-The bar does two jobs. It tells the shopper how far they are from free shipping, and it suggests something that would get them there. The second is what makes it an offer rather than a label — "you're $41 away" with nothing to add is a fact, not a nudge.
+The bar tells shoppers how much more to spend for free shipping. It can also suggest products that get them there.
 
-Included on **every plan**.
+**Plan:** every plan.
 
-## Set your threshold
-
-You enter the threshold yourself, in your store's currency.
-
-<Callout type="note" title="Why QSortby can't read it from Shopify">
-QSortby doesn't request the shipping-settings permission, so it has no way to read your rates. Asking you is the honest option — guessing would be wrong on every store with region-specific or tiered shipping. If you change your real threshold in Shopify, update it here too.
+<Callout type="warning" title="Set up free shipping in Shopify first">
+The bar only shows a message. It doesn't give free shipping. Create the free-shipping rate in **Shopify → Settings → Shipping and delivery**, then enter the same amount here.
 </Callout>
 
-Leave the threshold at zero and the bar stays hidden. That's deliberate: a zero threshold would otherwise tell every shopper they already qualify.
+## Set it up
 
-## The copy
+1. Go to **Upsell** and press **Set up** next to **Free-shipping bar**.
+2. Enter your **threshold**: the cart total that gets free shipping. If it's 0, the bar doesn't show.
+3. Write the two messages:
+   - **Below the threshold**: use `{{amount}}` for the money left to spend. *Example: You're `{{amount}}` away from free shipping.*
+   - **Once they qualify**. *Example: You get free shipping!*
+4. Choose the cart drawer, the cart page, or both.
+5. Switch it on.
 
-Two messages, both yours to write:
+## Suggest products
 
-- **While below the threshold** — use `{{amount}}` where the remaining amount should go: *"You're `{{amount}}` away from free shipping."* QSortby formats and inserts it in the shopper's currency.
-- **Once the cart qualifies** — *"You qualify for free shipping."* No suggestions are shown at this point; the job is done.
+Turn on **Suggest products that close the gap**. QSortby picks one or two products that cost enough to reach free shipping, but not much more.
 
-## The suggestions
+*Example: a shopper needs $15 more. QSortby suggests a $20 product, not a $5 one.*
 
-Turn **Suggest products that close the gap** on and the bar recommends items that close the gap, ranked by the signal (best sellers, trending, most profitable, top revenue or newest) and window you choose. Two rules shape which ones:
+## Choose how it looks
 
-**Never cheaper than the gap.** Adding a $5 item when $40 is missing wouldn't qualify the shopper, which is the only thing this widget exists to do — so those are filtered out.
+- **Theme default**: a thin line in your theme's text color.
+- **Milestone**: a colored bar with the goal at the end. You choose the color, thickness, icon and caption.
 
-**Never absurdly more.** QSortby prefers items around three times the gap (spend $15 to save $8 of shipping), and only widens that ceiling in steps if nothing suitable exists. If every qualifying product is far above the gap, it offers the cheapest of them and nothing else — a poor suggestion, but the only honest one.
+You can put the message above or below the bar. Developers can also use [their own HTML and CSS](/docs/upsell/own-design).
 
-**Products to show** caps the suggestions at one or two, drawn side by side as low cards so the cart keeps its own items in view.
+## If the bar doesn't show
 
-## How it looks
-
-Two looks, chosen in the editor:
-
-- **Theme default** — a slim track in your theme's text colour. Every bar saved before this option existed resolves to it.
-- **Milestone** — a coloured bar that ends at a marker at the goal: a circle with an icon, the goal amount above it, a caption below — *$110 / 🚚 / Free shipping*. You set the bar colour, the thickness (thin, medium, thick), the icon (truck or none), the caption, and whether the amount shows.
-
-Both take a **message position**: the message (*You're $40.00 away from free shipping* / *You qualify…*) sits above the bar, as it always has, or below it. One goal only — a second milestone (a gift at $100, say) is not a thing this bar draws.
-
-## Where it appears
-
-Toggle the **cart drawer** and **cart page** independently. The bar's configuration rides along with the rest of your storefront config, so it appears with the cart rather than a beat after it.
-
-Where in the cart it lands is normally found for you: QSortby knows the usual containers of the common themes. On a theme it does not know, the bar has nowhere to go and never shows — so each surface also takes an **anchor**: a CSS selector and a position (before or after it, or inside it at the top or bottom), the same way the cart drawer offer does. If the bar is missing or in the wrong place, that is the fix: in your theme's code or your browser's inspector, find the element the bar should attach to and give the editor its selector.
-
-The bar also only shows in your store's **own region**: when the shopper's cart is in your store's currency **and** they are browsing from the country of your store's address. Anyone else sees no bar, so a shopper paying in another currency is never measured against a threshold in yours.
-
-One bar serves at a time. If you create more than one, setting one live pauses any other live bar.
+1. **Is the theme app embed on?** See [Setup](/docs/getting-started/setup), step 1.
+2. **Are you shopping from your store's own country and currency?** Shoppers elsewhere don't see the bar, because the amount is in your currency.
+3. **Is your theme unusual?** Set an [anchor](/docs/upsell/upsell-overview#if-an-offer-is-in-the-wrong-place) to tell the bar where to go.

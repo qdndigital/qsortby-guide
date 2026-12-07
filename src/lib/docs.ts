@@ -20,7 +20,6 @@ const SECTION_LABELS: Record<string, string> = {
   'upsell': 'Upsell',
   'results': 'Results',
   'settings': 'Settings',
-  'how-it-works': 'How ranking works',
   'help': 'Help',
 };
 const sectionLabelOf = (slug: string) => SECTION_LABELS[slug] ?? titleCase(slug);

@@ -1,49 +1,48 @@
 ---
-title: "Impact — what the sorting earned"
-description: "Influenced revenue over the range you pick, where it came from, which collections earn their clicks, how the personalized feed did, what moved, and which sort version produced it. One tab, one range, and an honest word for every number."
-updated: 2026-11-20
+title: "Impact: what QSortby earned"
+description: "See how much revenue QSortby had a part in, and where it came from."
+updated: 2026-12-07
 ---
 import Callout from '../../../components/Callout.astro';
 import Video from '../../../components/Video.astro';
 
 <Video src="https://youtu.be/UdtcMr3UNE4" title="Results – Impact Analytics: Track What the Sorting Earned" />
 
-**Results** is the fourth entry in the menu, and **Impact** is its first tab: the money question. Three more sit beside it — [Experiments](/docs/results/experiments), [Visitors](/docs/results/visitors) and [Intent](/docs/results/intent). There are no second rows of tabs and no per-card date buttons: on Impact, one range at the top of the page covers every card (Sort projects reads at least 30 days).
+**Results → Impact** shows what your sorting and offers earned.
 
-Impact's range is **Last 7, 30 or 90 days** — its reports count days back from today, so it offers no calendar range. **Compare** puts two periods side by side, which is the quickest way to read a before/after around the day you changed a recipe. Visitors and Intent have their own range control with custom dates; an experiment is measured over its own life, not over a range.
+**Plan:** Pro and up. On Free and Starter, [Home](/docs/getting-started/home) shows your main number.
 
-## What this is, honestly
+## How to use it
 
-Influenced revenue is **last-touch attribution over one shopping session**: when a shopper opens a product from a surface QSortby ordered, a tag is written and kept for thirty minutes; a cart add in that time carries it into the cart, and the order is credited to that surface (a *Buy it now* checkout has to complete within the thirty minutes). An upsell is credited only with the items it added, never with the whole order around them.
+1. Choose the last **7, 30 or 90 days** at the top.
+2. Look at **Influenced revenue**.
+3. Scroll to **Where that revenue came from** to see which collection, block or offer earned it.
+4. Changed something recently? Press **Compare** to see before and after.
 
-It measures **influence, not proven cause**. A shopper who would have bought anyway is counted the same as one who would not, and the app never uses the word "caused". What it is good for: telling you which surfaces are *involved* in sales, and how that changes when you change them. What it is not: a profit-and-loss line. For a number that controls for shoppers who would have bought anyway, run an [experiment](/docs/results/experiments).
+## What “influenced revenue” means
 
-<Callout type="note" title="Results is on Pro">
-The Impact tab (and Visitors) opens on **Pro** and **Growth**; Free and Starter see what the tier would add, not a page of zeros. Attribution itself runs on every plan: Home shows influenced revenue for the last 30 days on Free too, and recording keeps running, so the range you pick after upgrading already has data in it.
+It's money from orders where the shopper opened a product through QSortby, then added it to the cart within 30 minutes. For upsell offers, only the added products count. For bundles, it's what the shopper paid.
+
+<Callout type="warning" title="It isn't extra money">
+Some of these shoppers would have bought anyway. To find out whether QSortby brought in **more** sales, run an [A/B test](/docs/results/experiments).
 </Callout>
 
-## The sections, top to bottom
+## What each card tells you
 
-**Influenced revenue** — the headline for the range, beside **influenced orders** and the **basket difference** (influenced basket against untouched orders).
+| Card | Question it answers |
+| --- | --- |
+| **Influenced revenue** | How much did QSortby have a part in? |
+| **Against the whole store** | How big a share is that? Do those shoppers spend more per order? |
+| **Where that revenue came from** | Which collection, block or offer earned it? |
+| **Influenced revenue by day** | Which days were good or bad? |
+| **Which collections earn their clicks** | Which collections get clicked, and which are ignored? |
+| **How the personalized feed did** | Is the For You block working? |
+| **What moved** | Which products are rising or falling? |
+| **Sort projects** | What did each recipe earn while it was running? |
 
-**Against the whole store** — store revenue and store orders for the same range, beside the influenced share, and the **influenced basket** next to the **untouched basket**. The comparison is against the orders QSortby did *not* touch, not against the store average — the average contains the influenced orders, so differencing against it would subtract the effect from itself.
+To save the numbers, press **Export CSV**.
 
-**Where that revenue came from** — one row per surface (a sorted collection, the For You feed, the Best sellers row, each upsell touch point) with its type, influenced revenue, orders and basket. *No surface has been credited with an order in this range* is a real answer, usually on a new install or a short range.
+## If a card is empty
 
-**Influenced revenue by day** — every day of the range with its influenced orders and revenue, so a spike has a date.
-
-**Which collections earn their clicks** — views, clicks and CTR per sorted collection (the ten most viewed), with a small CTR trend and the recipe each runs. The fastest way to see which sorts shoppers actually respond to.
-
-**How the personalized feed did** — the For You surface on its own: shoppers served, views, click-through and revenue, with views, clicks, CTR and add-to-cart rate by device.
-
-**What moved** — products rising and falling on revenue over the range, with the change behind each move. It loads after the rest of the page, because it answers a question that belongs to the [Products tab](/docs/auto-sort/products-tab) as much as to Results.
-
-**Sort projects** — what each ranking configuration earned *while it was live*: orders, revenue, CTR and revenue per 1,000 views per version, so a sort you have since changed is still judged on its own window. When a week goes unusually well or badly, this is how you tell which rule was running.
-
-## Export
-
-**Export CSV** sits at the top of the page (the influenced series, day by day) and under the personalized feed, What moved and Sort projects, with the same range and the same definitions as the screen — so a figure in your spreadsheet means what the same figure meant on the page.
-
-## When the pixel is down
-
-Views, clicks and CTR come from the storefront pixel; influenced revenue is counted from orders. If the theme app embed stops reporting, **Home** marks the pixel-fed figures **frozen** rather than letting them go silently stale, with a note that influenced revenue is unaffected; on Impact the collections card says no views were recorded and points you to tracking. Auto-sort keeps running from your orders in the meantime; it is measurement that stops, not sorting.
+- **No revenue**: try 30 or 90 days. New stores need a few days of orders.
+- **No views or clicks**: the theme app embed may be off. See [Setup](/docs/getting-started/setup), step 1.

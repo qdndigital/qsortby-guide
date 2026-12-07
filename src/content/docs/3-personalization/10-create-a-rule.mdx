@@ -1,54 +1,78 @@
 ---
 title: "Create a personalization rule"
-description: "A rule is groups of shoppers, each with its own order of priorities. Write it, read what it produces with Why this order, then publish — exactly one rule is live at a time, and nothing reaches a shopper until you press Publish."
-updated: 2026-11-20
+description: "Show different shoppers a different product order."
+updated: 2026-12-07
 ---
 import Callout from '../../../components/Callout.astro';
 import Video from '../../../components/Video.astro';
 
 <Video src="https://youtu.be/PG7J6uxLTYM" title="Personalization – Create a Rule: Groups, Priorities & Publish" />
 
-**Auto-sort → Personalization** shows each shopper a product order tuned to them, on a surface you already have. You answer three questions: **who** (a group of shoppers, computed from your store's own behaviour), **what matters to them** (priorities in order — you are not asked to invent numbers), and then you **turn it on**.
+A **personalization rule** puts shoppers into groups. Each group sees products in its own order.
 
-Included from **Starter** — three rules, five groups each. Pro and Growth are uncapped. (Every new install runs on the Growth feature set for its first 10 days — see [Your first 10 days](/docs/getting-started/reverse-trial).)
+*Example: new visitors see your best sellers first. Returning customers see what they looked at last time.*
 
-## Exactly one rule is published
+**Plan:** Starter (3 rules) and up.
 
-The Personalization tab lists your rules with a **Published** or **Draft** badge, and the ranker reads the published one. Everything else on the list is a draft — writing a rule, editing it or saving it changes **nothing a shopper sees** until you press Publish. Drafts cost nothing, so keep as many as you like.
+## Before you start
 
-With no rule published, personalization is off: every shopper sees the same order — your best sellers from the last 7 days.
+Shoppers see a personalized order in the **For You** block. You need one on your store. See [For You collections](/docs/personalization/for-you-collections).
 
-## 1. Start a rule
+## Create the rule
 
-**Create rule** asks how you want to start. **Build from scratch** opens a blank rule; **Start from a preset** gives you a ready-made setup for your industry to tweak; **Describe it to AI** (Pro and above) lets you say who your shoppers are in plain words — *"returning customers who buy candles, and first-timers from Instagram"* — and drafts the groups for you to read and edit. Whichever you pick, you end up in the same editor, and nothing the AI drafted is published until you say so.
+1. Go to **Auto-sort → Personalization** and press **Create rule**.
+2. Choose how to start:
+   - **Start from a preset**: a ready-made rule for your type of store. The easiest way.
+   - **Describe it to AI**: write who your shoppers are, and AI drafts the groups. Pro and up.
+   - **Build from scratch**.
+3. Set up your **groups** (see below).
+4. Press **Save**. Nothing changes on your store yet.
+5. Check the result with [Why this order](/docs/personalization/why-this-order).
+6. Press **Publish**.
 
-## 2. Groups of shoppers
+Only **one rule** can be live. Publishing a rule turns the previous one back into a draft.
 
-A rule is a list of **groups**, checked top to bottom; the first group a shopper matches is the one whose order they see. Each group has:
+## Set up a group
 
-- **Conditions** that select it. They are **AND-ed** — every one has to be true for a shopper to match. The conditions available are **Purchase count**, **Days since last visit**, **Visit count**, **Cart size** and **Cart value**.
-- **Priorities** — the [twelve signals](/docs/personalization/the-twelve-signals), in the order that matters to this group. Weight is *share of influence*, not a probability, and a signal with no data on your store is marked rather than silently counted as zero.
+A group has two parts.
 
-<Callout type="warning" title="Cart value doesn't work on the storefront yet">
-The condition list offers **Cart value**, but the storefront block hands QSortby the products in a cart without their prices — so on a live visit cart value always reads as 0, and a group gated on "cart value over $X" never matches. Anyone who would have landed there falls through to the group below. Use **Cart size** (number of items) until this is wired up. The [trace](/docs/personalization/why-this-order) does honour the cart value you type, which is why a group can match there and never on the storefront.
+**1. Who is in it.** Add one or more conditions. A shopper must match **all** of them.
+
+| Condition | Meaning |
+| --- | --- |
+| **Purchase count** | How many times they've bought from you. |
+| **Visit count** | How many times they've visited. |
+| **Days since last visit** | How long since they were here. A first-time visitor never matches this. |
+| **Cart size** | How many items are in their cart. |
+
+<Callout type="warning" title="Don't use Cart value">
+It doesn't work on the storefront yet, so nobody will match it. Use **Cart size** instead.
 </Callout>
 
-Anyone matching no group falls through to **Everyone else**, which is why that group is never empty and cannot be deleted. A brand-new visitor has no prior visit on record, so a condition on *Days since last visit* never matches them — they fall straight through, which is usually what you want.
+**2. What they see first.** Choose [signals](/docs/personalization/signals), such as *Recently viewed* or *Top sellers*, and drag them into order. The signal at the top counts most. For exact numbers, open **Set importance %**.
 
-<Callout type="tip" title="Write the first-visit group first">
-Most of a store's collection traffic is people you have never seen before, and eleven of the twelve signals need no purchase history. A group for first-time visitors weighted toward Top sellers, New arrivals and Session intent is a complete, useful rule — no login, no history, no quiz.
+## How a shopper gets a group
+
+<Video src="https://youtu.be/_7ICQgiI914" title="How Personalization Rules Reach Shoppers" />
+
+QSortby checks your groups **from top to bottom**. A shopper gets the **first** group they match. Anyone who matches none gets **Everyone else**.
+
+So put your most specific group at the top.
+
+*Example:*
+
+| Order | Group | Who |
+| --- | --- | --- |
+| 1 | VIP | 2 or more purchases |
+| 2 | New visitors | 0 purchases |
+| 3 | Everyone else | All other shoppers |
+
+A shopper with 3 purchases is in **VIP**. A shopper with 1 purchase matches neither of the first two, so they're in **Everyone else**.
+
+<Callout type="tip" title="Start with new visitors">
+Most shoppers are new to your store. A group with *Top sellers*, *New arrivals* and *Session intent* works well for them.
 </Callout>
 
-## 3. Read it before you publish
+## When shoppers see the change
 
-Open **Why this order**. It runs the **real ranker** — the same function the storefront calls, not a browser copy of it — for one group, and prints the per-signal arithmetic behind every product's position. You can inspect a group that matches nobody yet, which is the one most worth checking and the one no real visitor could ever show you. See [Why this order](/docs/personalization/why-this-order).
-
-## 4. Publish
-
-**Publish** makes this rule the live one and unpublishes whatever was live before (that rule becomes a draft you can re-publish any time). From that moment the rule orders the For You block — including on collections set to Personalize — for each shopper; anyone who matches no other group gets the **Everyone else** order.
-
-The server picks up the new rule on a shopper's next request — a cached order belongs to the rule that built it, so publishing or editing the live rule never serves an old one. The shopper's browser can lag a little: the block reuses its last render for its **Cache duration** (5 minutes by default) and may show a returning shopper the list they saw last time while it fetches the new one. So don't judge a change by reloading your own browser: test it in a fresh profile, or see [Theme blocks](/docs/auto-sort/theme-blocks).
-
-<Callout type="note" title="Two orders at once — on purpose">
-When an [experiment](/docs/results/experiments) is running on the For You block, shoppers are split between its two arms — two rules, or your rule against plain best sellers — so the difference can be measured in how often shoppers buy rather than assumed. A visitor always stays in the same arm.
-</Callout>
+On their next visit, or after about 5 minutes if they're already on your store. To check it yourself, use a private browser window.

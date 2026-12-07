@@ -1,44 +1,77 @@
 ---
-title: "Troubleshooting — the four things that go wrong most often"
-description: "Numbers all empty, a surface showing 0 views, an order that looks unchanged, a recipe that does nothing — the four failures support actually receives, what each one means, and the fix."
-updated: 2026-11-20
+title: "Troubleshooting"
+description: "Find your problem and fix it."
+updated: 2026-12-07
 ---
-import Callout from '../../../components/Callout.astro';
+| Problem | Go to |
+| --- | --- |
+| My numbers are empty | [Fix it](#my-numbers-are-empty) |
+| The product order on my store didn't change | [Fix it](#the-order-didnt-change) |
+| A block or offer doesn't show | [Fix it](#a-block-or-offer-doesnt-show) |
+| A free gift doesn't show | [Fix it](/docs/upsell/gift-with-purchase#if-the-gift-doesnt-show) |
+| A bundle is empty or has no discount | [Fix it](/docs/upsell/build-a-bundle#if-something-isnt-right) |
+| A recipe does nothing | [Fix it](#a-recipe-does-nothing) |
+| Everyone sees the same For You list | [Fix it](#everyone-sees-the-same-for-you-list) |
+| I want the old product order back | [Fix it](#i-want-the-old-product-order-back) |
 
-These are not a generic FAQ. They are the four things that have actually gone wrong in real stores, in the order support hears about them. Each is a real failure with a real cause, and none of them is the app being broken.
+## My numbers are empty
 
-## The numbers are all empty
+The theme app embed is probably off.
 
-**The theme app embed is probably off.** Every behaviour figure — views, clicks, cart adds, the engagement recipes, the Visitors tab, Intent — comes through the embed, and without it the app sees orders and nothing else. The **Health** panel on **Home** says in one word whether the storefront pixel is receiving, and if it stops, a banner at the top of Home says how long ago.
+1. In Shopify, go to **Online Store → Themes → Customize**.
+2. Open **App embeds**.
+3. Switch on **Algorithm - Pixel** and press **Save**.
 
-Fix: theme editor → App embeds → switch QSortby's embed, **Algorithm - Pixel**, on → save. Setup checks every fifteen seconds and marks step 1 done as soon as your theme shows it on. If the embed is on and the numbers are still thin, check what share of your visitors grants **analytics** consent — until they do, the embed records only that a visit happened.
+New numbers appear as shoppers visit. To check, look at **Health** on [Home](/docs/getting-started/home).
 
-Sales-based recipes are unaffected either way: Best selling, Trending now, Profit first and the rest rank from your orders, which arrive through webhooks whether or not the embed is on.
+Still low? If you have a cookie banner, QSortby can't count shoppers who don't agree to analytics.
 
-## A surface shows 0 views
+## The order didn't change
 
-**It is configured but has nowhere to render.** A sorted collection page needs no placement — Shopify renders it. But a **For You**, **Best sellers**, **Goes with** or **Frequently bought together** row is a theme block, and a block you configured in the app but never placed in the theme editor is a surface with no screen.
+Open the collection in **Auto-sort** and check these in order:
 
-Fix: **Auto-sort → Personalization** (for the For You block) and the **Frequently bought together** offer's page under Upsell show where those two blocks are placed. For any of the four, open your theme editor and check the block is actually on the template you expect — the product template for Goes with and FBT, the home page or collection template for the two feeds. An upsell offer with 0 views on a theme QSortby does not know usually wants an **anchor**: a selector in the offer's *Where it shows* section telling it what to attach to.
+1. **Does it say “Paused — this collection was changed in Shopify”?** Press **Resume sorting**. [Learn more](/docs/auto-sort/changed-in-shopify).
+2. **Is it paused?** Press **Resume smart sort**.
+3. **Is test mode on?** Open the **Preview** tab and press **Apply to live**.
+4. **Is a new sort waiting for you?** If **Push to Shopify automatically** is off, press **Push to Shopify** on the **Preview** tab.
+5. **Is the sort Manual in Shopify?** In Shopify, go to **Products → Collections**, open the collection and look at **Sort**. If it isn't **Manual**, go back to QSortby and press **Resume sorting** or **Resync now**.
+6. **Did you just save?** Changes wait for the next sort. Press **Resync now**. If *Push to Shopify automatically* is off, then press **Push to Shopify** on the **Preview** tab.
 
-## The order looks unchanged
+## A block or offer doesn't show
 
-**Check the collection is set to Manual sort in Shopify.** QSortby writes an order and sets the collection to Manual so Shopify holds it. Any other sort order — Best selling, Newest, Price — overrides what QSortby writes on the next page load, and someone on your team changing it back in Shopify admin is the usual cause.
+1. **Is the theme app embed on?** See [above](#my-numbers-are-empty). Only bundles work without it.
+2. **Is it switched on?** New offers start as drafts.
+3. **Is the block in your theme?** For You, Best Sellers, Goes With, Bought With and Bundle must be [added in the theme editor](/docs/auto-sort/theme-blocks).
+4. **Does your plan include it?** Check [Plans and limits](/docs/getting-started/plans-and-limits).
+5. **Does it have a display rule?** Your cart may not match it.
+6. **Is it a cart offer, gift or free-shipping bar?** Your theme may need an [anchor](/docs/upsell/upsell-overview#if-an-offer-is-in-the-wrong-place).
 
-Fix: Shopify admin → Products → Collections → the collection → **Sort** → Manual. QSortby's next scheduled sort rewrites the order. If the collection is on a **Manual schedule** in QSortby, it will not re-sort on its own either; Home lists those under *Needs attention*.
+## A recipe does nothing
 
-Also worth a look: the collection's **Updates** setting. With **Push to Shopify automatically** off, each new order is staged on the Preview tab for you to approve, and nothing reaches the storefront until you do.
+Some recipes need information about your products first:
 
-## Margin ranking does nothing
+| Recipe | What it needs |
+| --- | --- |
+| **Most profitable** | QSortby's **Margin %** metafield on each product. Shopify's *Cost per item* isn't used. |
+| **Newest arrivals** | QSortby's **Live date** metafield on each product. |
+| **Top rated** | A review app, and at least 5 reviews per product. |
+| **Clicks, views and cart recipes** | The theme app embed, and some days of traffic. |
 
-**It needs a cost per item on your Shopify variants.** Profit first ranks on margin, and margin is price minus cost — with no cost recorded, every product has the same margin and the recipe has nothing to rank by. The recipe picker marks it *no data yet* rather than letting it look ready; forced through *Write your own*, the order simply does not move.
+## Everyone sees the same For You list
 
-Fix: Shopify admin → Products → each variant → **Cost per item**. QSortby picks it up on the next product sync. The same is true of **Top rated** without reviews — and if you have switched review apps, see *Review source* under [Settings → Integrations](/docs/settings/settings-overview), because the dead app's frozen numbers may still be the ones being read.
+1. **Is a rule published?** Go to **Auto-sort → Personalization**. One rule should say **Published**.
+2. **Is the block set to a Personalize collection?** A normal collection looks the same to everyone.
+3. **Are you testing in the same browser?** Try two different browsers, and look at some products in each.
 
-<Callout type="tip" title="Home tells you before you have to look">
-Two of these surface on **Home** before you go looking: a pixel that stops reporting raises a banner at the top, and a collection on a Manual schedule that has not re-sorted in two days is listed under *Needs attention*. If Home is quiet and something still looks wrong, [Check what the sort actually did](/docs/getting-started/check-what-it-did) is the map of every place you can see what happened and why.
-</Callout>
+## I want the old product order back
 
-## Still stuck
+Open the collection, press **Snapshots**, pick an order and press **Restore**. To go back to the start, choose **The order before QSortby**. [Learn more](/docs/auto-sort/snapshots-and-restore).
 
-Email **support@qsortby.com** with your store's `.myshopify.com` address and the collection or offer in question. We reply within one business day, and we read code rather than guess — if something here is wrong, we would rather know.
+## Contact us
+
+Use the chat on this page, or email **[hello@qdn.vn](mailto:hello@qdn.vn)**. Please include:
+
+- your store's `.myshopify.com` address
+- the collection or offer you need help with
+
+We reply within one business day.

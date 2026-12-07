@@ -1,65 +1,74 @@
 ---
-title: "Upsell offers — the six touch points"
-description: "Six places on the path a shopper is already walking where QSortby can suggest another product — cart drawer, free-shipping bar, product page, thank-you page, popup and inside checkout — all fed by the same live ranking."
-updated: 2026-11-20
+title: "Upsell offers"
+description: "Suggest another product, give a free gift or sell a bundle."
+updated: 2026-12-07
 ---
 import Callout from '../../../components/Callout.astro';
 import Video from '../../../components/Video.astro';
 
 <Video src="https://youtu.be/BS6MKGV-CX0" title="Upsell – Upsell Offers: The Six High-Converting Touch Points" />
 
-Ranking decides which products a shopper **finds**. Upsell offers decide what else goes **in the bag**. Both run off the same engine, which is the part worth understanding first: every offer is drawn from your live ranking, so what gets suggested is what's actually selling and actually in stock — never a static list you have to maintain.
+An **offer** helps a shopper buy more: a product suggestion, a free gift or a bundle. Set up offers in **Upsell**.
 
-Open **Upsell** from the left-hand menu. It lists the six **touch points** — places on your storefront where QSortby can suggest another product — with the offers you have under each, and a **Display rules** section for the reusable conditions that decide who sees an offer. Add the touch points you want, in any order; nothing here depends on anything else. Every offer is also listed once in an **Offers** list at the bottom of the page; the first one listed for a place is the one a one-offer place would render.
+## The eight kinds of offer
 
-## The six touch points
-
-| Touch point | Where it renders | Included from |
+| Offer | Where shoppers see it | Plan |
 | --- | --- | --- |
-| **Cart drawer** | Cart drawer + cart page | Free |
-| **Free-shipping bar** | Cart drawer + cart page | Free |
-| **Frequently bought together** | Product page | Starter |
-| **Thank-you page** | Order-status page, after payment — anything taken becomes a *new* order | Starter |
-| **Popup** | Any page, on a trigger you choose — attach a display rule first | Pro |
-| **In-checkout** | Inside checkout, before payment | Growth · renders on Shopify Plus only |
+| [**Cart drawer**](/docs/upsell/cart-upsell) | Cart drawer and cart page | Every plan |
+| [**Free-shipping bar**](/docs/upsell/free-shipping-bar) | Cart drawer and cart page | Every plan |
+| [**Frequently bought together**](/docs/upsell/bought-together) | Product page | Starter and up |
+| [**Thank-you page**](/docs/upsell/thank-you-upsell) | After payment | Starter and up |
+| [**Popup**](/docs/upsell/popup-upsell) | Any page | Pro and up |
+| [**Gift with purchase**](/docs/upsell/gift-with-purchase) | Cart drawer and cart page | Pro and up |
+| [**Build a bundle**](/docs/upsell/build-a-bundle) | A page you create | Pro and up |
+| [**In-checkout**](/docs/upsell/checkout-upsell) | Inside checkout | Growth, and Shopify Plus |
 
-A touch point your plan doesn't include is still listed, labelled with the plan that carries it (*Needs Pro*, say), with a **See plans** button where *Set up* would be. Nothing is hidden from you, so you can always see what a tier would add.
+**Not sure where to start?** Choose the cart drawer. It's the easiest to set up, and every shopper with a cart sees it.
 
-**Start with the cart drawer.** It is fed by the same order data as your ranking, it never touches checkout, and it is the fastest of the six to show a result.
+## Set up an offer
 
-The *Included from* column describes where each surface lives once you're on a paid plan. For the first 10 days after install every store runs on the Growth feature set, so all six render — see [Your first 10 days](/docs/getting-started/reverse-trial) for what changes when that window closes.
+1. Go to **Upsell**.
+2. Next to the one you want, press **Set up**. If you already have one, press **Add another**.
+3. Give it a name and fill in its settings.
+4. To try it safely, choose **Testing on a preview theme** under **Where it shows**. This isn't available for thank-you and in-checkout offers, gifts and bundles.
+5. When you're happy, switch it on.
 
-## Two conditions worth knowing before you plan around them
+A new offer is a **draft**. Shoppers don't see it until you switch it on.
 
-The **in-checkout offer renders on Shopify Plus only** — that is Shopify's rule, not ours. On any other Shopify plan you can configure it here and no shopper will see it, so check your Shopify plan before you build one.
+## Which products are suggested
 
-Anything a shopper takes on the **thank-you page becomes a new order**, shipped and charged separately, because Shopify does not let an app add to an order that is already paid. Say so plainly in the offer's copy; a shopper who expects it in the same box opens a ticket.
+For gifts and bundles, you choose the products yourself. For the other offers, you usually choose a ranking, such as best sellers, and QSortby picks the products. It skips products that are:
 
-## Display rules narrow, never widen
+- sold out
+- already in the cart
+- on your **Excluded products** list in [Settings](/docs/settings/settings-overview). *Frequently bought together* pairs are the exception: they come straight from your orders.
 
-A rule decides who sees an offer, and it only ever **narrows** the audience. An offer with no rule is seen by everyone — which also means deleting a rule makes an offer *more* visible, not less. This matters most on the **popup**, the one touch point that can appear on any page: without a rule it is shown to every visitor everywhere, so attach one before you switch it on. Only the cart drawer and the popup take a rule; the other four touch points don't. See [Display rules](/docs/upsell/display-rules).
+If there's nothing good to suggest, the offer doesn't show.
 
-## What every touch point does the same way
+## If an offer is in the wrong place
 
-- **Nothing sold out.** Products with no available stock are filtered out of every offer.
-- **Nothing already in the cart.** Suggesting what a shopper has already added is the one thing an upsell must not do, so those are excluded too. (Frequently bought together, on the product page, excludes the product being viewed.)
-- **A failed request hides the section.** If anything goes wrong fetching an offer, the widget simply doesn't render. A cart never blocks or breaks waiting for a suggestion.
-- **No theme code.** Offers are injected by the QSortby app embed. You choose where they sit; you don't edit Liquid. If the cart drawer offer or the free-shipping bar lands in the wrong place on your theme, give it an **anchor** — a CSS selector it should attach to, and a position — in that offer's placement settings (the *Cart drawer* and *Cart page* tabs of the cart editor; under each surface's checkbox on the shipping bar). Frequently bought together is a block you place in the theme editor, and the thank-you and in-checkout offers are placed in Shopify's checkout editor.
-- **Test on a preview theme.** The cart drawer, free-shipping bar, popup and bought-together editors can set an offer to **Testing on a preview theme** under *Where it shows*, with a picker that searches your shop's full theme list, so you can try it on an unpublished theme before it reaches the live one. The thank-you and in-checkout offers render inside Shopify checkout, not your theme, so preview those from Shopify's checkout editor instead.
-- **What it earned.** Each touch point's row shows an **Earned** column — the items shoppers added from it, never the whole order around them.
+Cart offers, gifts and the free-shipping bar find their own place in your theme. If one is missing or in the wrong spot:
 
-## Creating one
+1. Open the offer and find its placement settings.
+2. Enter an **anchor**: the CSS selector of the part of your cart it should sit next to. If you're not sure, ask [support](/docs/help/troubleshooting#contact-us).
+3. Choose a position: before, after or inside it. A gift always goes before it.
 
-1. Open a touch point and press **Set up** — or **Add another** on a place that already has an offer and whose plan has room.
-2. You land in the editor. The new offer is named after its place (*Cart drawer*, then *Cart drawer 2*); rename it there — this is how you'll tell several of the same type apart later ("Over $80" vs "Sale carts").
-3. Every new upsell starts as a **Draft**: it saves and previews, but nothing renders on your storefront until you switch it on.
+## More than one offer of the same kind
 
-## How many you can have
+| Offer | What happens |
+| --- | --- |
+| **Cart drawer, Popup** | QSortby tries them from the top of your list and shows the first one whose [display rule](/docs/upsell/display-rules) matches. |
+| **Frequently bought together** | Each block can use a different offer. |
+| **Free-shipping bar, Thank-you, In-checkout** | Only one is on. Switching one on pauses the other. |
+| **Gift with purchase** | Up to 10 can be live. A shopper gets one gift, unless you [allow two together](/docs/upsell/gift-with-purchase#more-than-one-gift-offer). |
+| **Build a bundle** | Up to 5 can be live. Each page can show a different one. |
 
-Your plan sets how many offers **each touch point** can hold — Free one, Starter three, Pro and Growth unlimited. The cap counts drafts too, so a parked draft still uses a slot.
+Your plan sets how many of each kind you can have: Free 1, Starter 3, Pro and Growth unlimited. Drafts count too.
 
-If you drop to a lower plan, nothing is deleted. Live cart drawer offers and popups beyond the new limit stop serving and read **Live · not shown** in the Offers list (*"Not shown — your plan includes … live here and this one is past it"*), keeping the ones you put at the top of the order. Upgrade again and they resume exactly as they were.
+## See what it earned
 
-<Callout type="note">
-Several of one type is a real setup, not an accident: one cart offer for carts over $80 and another for carts holding something from your sale collection, or two popups on different triggers. The one that shows is decided by **priority** and any **rules** attached — see [Display rules](/docs/upsell/display-rules). The free-shipping bar, thank-you and in-checkout show one offer at a time: setting one live pauses the others there.
-</Callout>
+The **Earned** column shows what each kind of offer earned in the last 7 days:
+
+- **Suggestions**: the value of the products shoppers added.
+- **Bundles**: what shoppers paid for them.
+- **Gifts**: how many were given. A gift is free, so it earns nothing by itself.

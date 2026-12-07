@@ -230,24 +230,8 @@ a:focus-visible, button:focus-visible, .sidebar a:focus-visible { outline:2px so
   opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .22s cubic-bezier(.22,.61,.21,1); }
 .edge.l .lbl { left: calc(100% + 10px); transform: translate(-6px, -50%); }
 .edge.r .lbl { right: calc(100% + 10px); transform: translate(6px, -50%); }
-.edge:hover .lbl, .edge.hint .lbl { opacity: 1; transform: translate(0, -50%); }
+.edge:hover .lbl { opacity: 1; transform: translate(0, -50%); }
 
-/* Gentle attention pulse until first interaction */
-@keyframes edgePulse { 0%,100% { box-shadow: 0 12px 30px -14px rgba(16,24,40,.35); }
-  50% { box-shadow: 0 12px 30px -14px rgba(16,24,40,.35), 0 0 0 7px var(--accent-soft, #eef5f1); } }
-.edge.hint { animation: edgePulse 1.9s ease-in-out 3; }
-
-/* First-visit hint toast */
-.focus-hint { position: fixed; bottom: 24px; left: 50%; z-index: 120;
-  display: flex; align-items: center; gap: 12px; max-width: 480px;
-  background: var(--ink, #17191e); color: #fff; font-size: 13.5px; line-height: 1.45;
-  padding: 13px 16px; border-radius: 13px; box-shadow: 0 24px 60px -22px rgba(16,24,40,.55);
-  opacity: 0; pointer-events: none; transform: translate(-50%, 10px);
-  transition: opacity .35s ease, transform .35s cubic-bezier(.22,.61,.21,1); }
-.focus-hint.show { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
-.focus-hint b { color: var(--accent-bright, #2bd996); font-weight: 700; }
-.focus-hint button { flex: none; font-size: 12px; font-weight: 700; color: var(--ink, #17191e); background: #fff; border: 0; border-radius: 8px; padding: 6px 12px; cursor: pointer; }
-@media (max-width: 860px){ .focus-hint { display: none; } }
 
 /* ============================================================================
    Scrollbars — thin, rounded, inset. Overlay-style (fade in on hover) inside
@@ -344,3 +328,14 @@ a:focus-visible, button:focus-visible, .sidebar a:focus-visible { outline:2px so
 .sfoot-links { display:flex; flex-wrap:wrap; gap:8px 20px; font-size:14px; color:var(--ink-2); }
 .sfoot-links a:hover { color:var(--ink); text-decoration:underline; }
 .sfoot-fine { width:100%; margin:0; font-size:12.5px; color:var(--muted); }
+
+/* space under the date, and under the phone menu */
+.article > .meta { margin-bottom: 24px; }
+.article > .mnav { margin-bottom: 20px; }
+/* keep a long title clear of the "Hide menus" button */
+@media (min-width: 861px) {
+  .article > h1 { padding-right: 132px; }
+  .shell.focus .article > h1 { padding-inline: 132px; }
+}
+/* names like data-product stay on one line in tables */
+.prose td code { white-space: nowrap; }

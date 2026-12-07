@@ -1,32 +1,61 @@
 ---
-title: "Storefront data — related products for your theme"
-description: "Two ways to get each product's related lists into your own theme: a JSON API your theme's JavaScript calls, and metafields written onto every product for Liquid. Bought, added and viewed together, similar, and goes-with."
-updated: 2026-11-20
+title: "Storefront data"
+description: "Use QSortby's related products in your own theme. For developers."
+updated: 2026-12-07
 ---
 import Callout from '../../../components/Callout.astro';
 import Video from '../../../components/Video.astro';
 
 <Video src="https://youtu.be/hv42O_Uv1b0" title="Settings – Storefront Data: Sync Related Products for Your Theme" />
 
-QSortby's own blocks render related products for you. **Settings → Storefront data** is for the other case: your theme draws its own "Complete the look" section, or a developer wants the lists in their own markup. Two switches, both on **Pro** and **Growth**, both off until you turn them on.
+This page is for **developers** who want to show related products in a custom theme section. If you don't write code, use the [theme blocks](/docs/auto-sort/theme-blocks) instead.
+
+**Plan:** Pro and up.
+
+## The two ways
+
+Turn on either one, or both, in **Settings → Storefront data**.
+
+| | Metafields | API |
+| --- | --- | --- |
+| **Use from** | Liquid | JavaScript |
+| **Products per list** | Up to 10 | All of them, in pages |
+| **Choose it when** | You want something simple and fast | You need more products, or tabs that switch lists |
 
 ## The five lists
 
-Both features serve the same five lists a product page shows under **What it travels with**:
-
-| List | What it is | At most |
+| List | Products… | Most |
 | --- | --- | --- |
-| **Bought together** | Bought in the same order — things shoppers take as well | Every pair |
-| **Added together** | In the same cart, whether or not that cart was bought | Every pair |
-| **Viewed together** | Opened in the same visit — alternatives, not add-ons; shoppers chose between them | Every pair |
-| **Similar** | Most alike in your catalogue, worked out from your products rather than from what shoppers did | 20, refreshed nightly |
-| **Goes with** | Your own [Goes-with rules](/docs/goes-with/goes-with-overview), exactly as the Goes-with block shows them | 50 |
+| **Bought together** | bought in the same order | No limit |
+| **Added together** | added to the same cart | No limit |
+| **Viewed together** | viewed in the same visit | No limit |
+| **Similar** | alike in your catalogue, updated every night | 20 |
+| **Goes with** | paired by your [Goes-with rules](/docs/goes-with/goes-with-overview) | 50 |
 
-A pair seen only once is not published — the same floor the widgets use — and products that cannot be rendered (draft, unpublished, no handle) are removed before the list is counted.
+A pair must be seen at least twice. Draft and unpublished products are left out.
 
-## The storefront data API
+## Metafields
 
-**Publish related-product lists to my storefront** lets your theme's own JavaScript fetch any of the five lists for one product, as JSON, paginated:
+1. Switch on **Write related products to my product metafields**.
+2. Choose how often to check for changes, from every 5 minutes to once a day.
+
+QSortby writes these to every product, and updates only what changed:
+
+- `qsortby.related_bought`
+- `qsortby.related_added`
+- `qsortby.related_viewed`
+- `qsortby.related_similar`
+- `qsortby.related_goes_with` (needs at least one Goes-with rule switched on)
+
+The first run on a large store can take a while. This feature is being rolled out, so the card may say it is waiting to start on your store.
+
+<Callout type="warning" title="Turning it off deletes the data">
+The same happens if you move to a plan without it.
+</Callout>
+
+## API
+
+Switch on **Publish related-product lists to my storefront**. Then call it from your theme:
 
 ```js
 window.fetch('/apps/qsortby/v1/related?product_id=' + productId + '&type=bought&pageSize=4')
@@ -38,25 +67,17 @@ window.fetch('/apps/qsortby/v1/related?product_id=' + productId + '&type=bought&
   })
 ```
 
-`type` is `bought`, `added`, `viewed`, `similar` or `goes_with`. **Price is not included** — read `/products/<handle>.js`, which Shopify serves in the shopper's own currency. `/apps/qsortby` is the App Proxy path; if you have renamed it in Shopify, use your path in its place.
+- **`type`** is `bought`, `added`, `viewed`, `similar` or `goes_with`.
+- **Price isn't included.** Get it from `/products/<handle>.js`, which uses the shopper's currency.
+- **`/apps/qsortby`** is the default path. If you renamed the app proxy in Shopify, use your own.
 
-The answer carries a reason when a list is empty: `no_data` (nothing observed yet), `not_built_yet` (similar, before the first nightly pass), `not_in_plan` (goes-with, when your plan does not include publishing Goes-with), `unknown_product`. With the switch off, or on a plan without the feature, every call answers **403** before anything else — your theme should treat that as "render nothing", the way QSortby's own blocks do.
+If a list is empty, `reason` tells you why:
 
-## Related-product metafields
+| `reason` | Meaning |
+| --- | --- |
+| `no_data` | No pairs yet. |
+| `not_built_yet` | *Similar* is ready after the first night. |
+| `not_in_plan` | Your plan doesn't include publishing Goes with. |
+| `unknown_product` | The product wasn't found. |
 
-**Write related products to my product metafields** writes each product's **top 10** of every list onto the product itself, so your theme can show them from Liquid without calling anything:
-
-`qsortby.related_bought` · `qsortby.related_added` · `qsortby.related_viewed` · `qsortby.related_similar` · `qsortby.related_goes_with`
-
-A check runs every **n minutes** — you set n, from 5 minutes to once a day — and writes to Shopify **only what changed**. A check that finds nothing new writes nothing. The status line says where it is: *On — the first check starts within a minute* (or *waiting for QSortby to start writing on this store*, while it is still being rolled out), then the time of the last check and how many values it updated. The card warns you before you switch it on that it writes to every product in your store; a large catalogue's first run takes a while and is paced to Shopify's rate limit.
-
-<Callout type="warning" title="Switching it off deletes what it wrote">
-So does a plan that stops including it. Your theme never renders a list that has stopped updating. The goes-with list also needs a plan that publishes Goes-with and at least one Goes-with rule switched on — without them, `related_goes_with` is simply not written.
-</Callout>
-
-## Which one to use
-
-- **Metafields** when the theme renders in Liquid and ten per list is enough. Nothing to call, nothing to fail at request time.
-- **The API** when you need more than ten, pagination, or a list chosen at runtime — a tab strip that switches between *bought together* and *similar*, say.
-
-Both can be on at once; they read the same data.
+A **403** means the switch is off or your plan doesn't include it. Show nothing in that case.

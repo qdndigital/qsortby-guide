@@ -1,0 +1,62 @@
+---
+title: "For You collections"
+description: "Give every shopper their own product list."
+updated: 2026-12-07
+---
+import Callout from '../../../components/Callout.astro';
+
+A normal collection has one order for everyone. A **Personalize** collection gives each shopper their own, using your [personalization rule](/docs/personalization/create-a-rule).
+
+**Plan:** Starter and up.
+
+## Set it up
+
+1. **Create the collection.** Go to **Auto-sort**, press **Auto-sort a collection**, and choose **Personalize** as what to rank by.
+2. **Put it on your store** (see below).
+3. **Publish a rule** in **Auto-sort → Personalization**.
+
+With no published rule, everyone sees your best sellers from the last 7 days.
+
+## Put it on your store
+
+Choose one of these.
+
+**A ready-made page.** If your collection shows the **For You page** banner:
+
+1. Press **Set up storefront page**.
+2. Choose a theme. Start with a preview theme if you have one.
+3. Press **Preview the page** to check it.
+4. Press **Add to live theme**.
+
+QSortby adds one new page template to your theme. Nothing else in your theme changes.
+
+**A block.** To show it on your home page or somewhere else, add the **For You** [theme block](/docs/auto-sort/theme-blocks) and pick your Personalize collection.
+
+<Callout type="note" title="Why Shopify shows a different list">
+In Shopify, the collection holds your best sellers (up to 50). That's a backup for parts of your theme that can't show a personal list. Don't edit it by hand.
+</Callout>
+
+## Settings
+
+Open the collection's **Setup** tab:
+
+| Setting | What it does |
+| --- | --- |
+| **Products shown** | How many products a shopper can see. Default 24, up to 50. |
+| **Lift products this shopper just viewed** | Moves up products they just looked at. |
+| **Leave out products already in the cart** | Hides what they're already buying. |
+| **Hide poorly rated products** | Hides products below a star rating you choose. |
+| **Family** | Shows only one category. |
+| **Intent suggest** | Uses the shopper's reason for visiting. See [Intent suggest](/docs/upsell/intent-suggest). Growth. |
+| **Mix up the first ten for 1 in 20 views** | Shuffles the first products now and then, so QSortby can learn what shoppers like. |
+| **Refresh interval** | How long a shopper's list is kept before it's worked out again. 1 to 24 hours, default 1. |
+
+## When the list changes
+
+A shopper's list is updated when:
+
+- they look at a product or change their cart
+- you publish or edit your rule
+- the **Refresh interval** is over
+
+If you change a setting on this page, some shoppers may see the old list until the Refresh interval is over.
