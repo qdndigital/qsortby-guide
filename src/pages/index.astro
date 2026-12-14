@@ -1,18 +1,31 @@
 ---
 import Base from '../layouts/Base.astro';
 import { loadDocs, groupDocs } from '../lib/docs';
-import { sectionIcon } from '../lib/icons';
+import { sectionIcon, icon } from '../lib/icons';
 import { site } from '../config';
 
 const groups = groupDocs(await loadDocs());
 
-/** The four questions most people arrive with. Everything else is in the list below. */
+/** The four questions most people arrive with. Everything else is in the cards below. */
 const quick = [
-  { href: '/docs/getting-started/setup', title: 'Set up QSortby', text: 'Two steps to your first sorted collection.' },
-  { href: '/docs/auto-sort/recipes', title: 'Which recipe to pick', text: 'Choose how your products are sorted.' },
-  { href: '/docs/help/faq', title: 'Frequently asked questions', text: 'Speed, price, uninstalling and more.' },
-  { href: '/docs/help/troubleshooting', title: 'Something isn’t working', text: 'Find your problem and fix it.' },
+  { href: '/docs/getting-started/setup', icon: 'rocket', title: 'Set up QSortby', text: 'Two steps to your first sorted collection.' },
+  { href: '/docs/auto-sort/recipes', icon: 'sliders', title: 'Which recipe to pick', text: 'Choose how your products are sorted.' },
+  { href: '/docs/help/faq', icon: 'help', title: 'Frequently asked questions', text: 'Speed, price, uninstalling and more.' },
+  { href: '/docs/help/troubleshooting', icon: 'buoy', title: 'Something isn’t working', text: 'Find your problem and fix it.' },
 ];
+
+/** One line per section: what a merchant goes there to do. */
+const about: Record<string, string> = {
+  'getting-started': 'Set up QSortby, find your way around, and see what each plan includes.',
+  'auto-sort': 'Pick a recipe for a collection and keep its order up to date.',
+  'personalization': 'Show each shopper an order that fits what they look at and buy.',
+  'goes-with': 'Show products that go together, on product pages and in collections.',
+  'upsell': 'Suggest one more product in the cart, in a popup and after checkout.',
+  'results': 'See the revenue QSortby influenced, run A/B tests and look at your visitors.',
+  'settings': 'Tracking, product data, storefront data and AI connections.',
+  'help': 'Fix a problem, read common questions, or look up a word.',
+};
+const SHOWN = 5;
 ---
 <Base>
   <section class="lhero-wrap">
@@ -22,53 +35,89 @@ const quick = [
       <button type="button" class="hsearch" data-search-open>
         <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="6.5" /><path d="M18 18l-4.3-4.3" /></svg>
         Search the guide
+        <kbd>⌘K</kbd>
       </button>
     </div>
   </section>
 
   <section class="wrap quick" aria-label="Popular">
-    {quick.map((q) => <a class="qcard" href={q.href}><b>{q.title}</b><span>{q.text}</span></a>)}
+    {quick.map((q) => (
+      <a class="qcard" href={q.href}>
+        <span class="qcard-ic" set:html={icon(q.icon, 18)} />
+        <span class="qcard-tx"><b>{q.title}</b><span>{q.text}</span></span>
+        <svg class="qcard-go" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" /></svg>
+      </a>
+    ))}
   </section>
 
-  <section class="wrap topics" aria-label="All topics">
-    {groups.map((g) => (
-      <section class="topic">
-        <h2><span class="topic-ic" set:html={sectionIcon(g.slug, 18)} />{g.label}</h2>
-        <ul>
-          {g.items.map((i) => <li><a href={i.url}>{i.entry.data.title}</a></li>)}
-        </ul>
-      </section>
-    ))}
+  <section class="wrap topics" aria-labelledby="topics-h">
+    <h2 id="topics-h" class="topics-h">Browse by topic</h2>
+    <div class="tgrid">
+      {groups.map((g) => (
+        <section class="topic">
+          <div class="topic-hd">
+            <span class="topic-ic" set:html={sectionIcon(g.slug, 18)} />
+            <h3>{g.label}</h3>
+          </div>
+          {about[g.slug] && <p class="topic-p">{about[g.slug]}</p>}
+          <ul>
+            {g.items.slice(0, SHOWN).map((i) => <li><a href={i.url}>{i.entry.data.title}</a></li>)}
+          </ul>
+          {g.items.length > SHOWN && (
+            <details class="topic-more">
+              <summary>Show {g.items.length - SHOWN} more</summary>
+              <ul>
+                {g.items.slice(SHOWN).map((i) => <li><a href={i.url}>{i.entry.data.title}</a></li>)}
+              </ul>
+            </details>
+          )}
+        </section>
+      ))}
+    </div>
   </section>
 
   <p class="wrap contact">Can’t find it? Use the chat, or email <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>. We reply within {site.responseTime}.</p>
 </Base>
 
 <style>
-  .lhero-wrap { position:relative; overflow:hidden; }
-  .lhero-wrap::before { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
-    background:radial-gradient(48% 70% at 78% -6%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 70%); }
-  .lhero { padding:56px 20px 34px; }
+  .lhero-wrap { position:relative; overflow:hidden; border-bottom:1px solid var(--line); background:#f6f8f6; }
+  .lhero { padding:60px 20px 44px; }
   .lhero h1 { font-size:clamp(32px,5vw,46px); font-weight:800; letter-spacing:-.04em; line-height:1.05; margin:0; }
   .lhero p { font-size:17px; line-height:1.6; color:var(--ink-2); margin:12px 0 0; }
-  .hsearch { display:flex; align-items:center; gap:10px; width:min(520px,100%); margin-top:22px; padding:13px 16px; font:inherit; font-size:15.5px; text-align:left;
-    color:var(--muted); background:var(--surface); border:1px solid var(--line); border-radius:12px; cursor:pointer; transition:border-color .18s var(--ease); }
-  .hsearch:hover { border-color:var(--accent); }
+  .hsearch { display:flex; align-items:center; gap:10px; width:min(560px,100%); margin-top:24px; padding:14px 16px; font:inherit; font-size:15.5px; text-align:left;
+    color:var(--muted); background:var(--surface); border:1px solid var(--line-2); border-radius:12px; cursor:pointer;
+    box-shadow:0 1px 2px rgba(16,24,40,.05); transition:border-color .18s var(--ease), box-shadow .18s var(--ease); }
+  .hsearch:hover { border-color:var(--accent); box-shadow:0 0 0 4px var(--accent-soft); }
+  .hsearch kbd { margin-left:auto; font:inherit; font-size:12px; color:var(--muted); border:1px solid var(--line); border-radius:6px; padding:1px 7px; }
 
-  .quick { display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); padding:0 20px 44px; }
-  .qcard { display:flex; flex-direction:column; gap:5px; padding:17px 18px; border-radius:14px; border:1px solid var(--accent-line); background:var(--accent-soft); transition:all .18s var(--ease); }
-  .qcard:hover { border-color:var(--accent); transform:translateY(-2px); }
-  .qcard b { font-size:15.5px; color:var(--ink); }
-  .qcard span { font-size:14px; color:var(--ink-2); line-height:1.45; }
+  .quick { display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); padding:36px 20px 8px; }
+  .qcard { display:flex; align-items:flex-start; gap:14px; padding:18px; border-radius:14px; border:1px solid var(--line); background:var(--surface); transition:border-color .18s var(--ease), box-shadow .18s var(--ease); }
+  .qcard:hover { border-color:var(--accent); box-shadow:0 12px 28px -20px rgba(16,24,40,.45); }
+  .qcard-ic { flex:none; display:grid; place-items:center; width:36px; height:36px; border-radius:10px; color:var(--accent-ink); background:var(--accent-soft); }
+  .qcard-tx { flex:1; min-width:0; display:flex; flex-direction:column; gap:3px; }
+  .qcard b { font-size:15.5px; color:var(--ink); line-height:1.3; }
+  .qcard-tx span { font-size:14px; color:var(--ink-2); line-height:1.45; }
+  .qcard-go { flex:none; margin-top:10px; color:var(--faint); transition:transform .18s var(--ease), color .18s; }
+  .qcard:hover .qcard-go { color:var(--accent-ink); transform:translateX(2px); }
 
-  .topics { columns:3 280px; column-gap:44px; padding:0 20px 20px; }
-  .topic { break-inside:avoid; padding-bottom:30px; }
-  .topic h2 { display:flex; align-items:center; gap:9px; font-size:17px; font-weight:750; letter-spacing:-.02em; margin:0 0 10px; }
-  .topic-ic { display:inline-grid; color:var(--accent-ink); }
+  .topics { padding:40px 20px 12px; }
+  .topics-h { font-size:20px; font-weight:750; letter-spacing:-.02em; margin:0 0 16px; }
+  .tgrid { display:grid; gap:16px; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); }
+  .topic { display:flex; flex-direction:column; padding:20px 20px 16px; border:1px solid var(--line); border-radius:16px; background:var(--surface); }
+  .topic-hd { display:flex; align-items:center; gap:10px; }
+  .topic-ic { flex:none; display:grid; place-items:center; width:34px; height:34px; border-radius:10px; color:var(--accent-ink); background:var(--accent-soft); }
+  .topic h3 { font-size:17px; font-weight:700; letter-spacing:-.015em; margin:0; }
+  .topic-p { font-size:14px; line-height:1.5; color:var(--muted); margin:10px 0 8px; }
   .topic ul { list-style:none; margin:0; padding:0; }
   .topic li a { display:block; padding:5px 0; font-size:15px; color:var(--ink-2); }
-  .topic li a:hover { color:var(--accent-ink); text-decoration:underline; }
+  .topic li a:hover { color:var(--accent-ink); text-decoration:underline; text-underline-offset:3px; }
+  .topic-more { margin-top:2px; }
+  .topic-more > summary { list-style:none; cursor:pointer; display:inline-flex; align-items:center; gap:6px; padding:5px 0; font-size:14px; font-weight:600; color:var(--accent-ink); }
+  .topic-more > summary::-webkit-details-marker { display:none; }
+  .topic-more > summary::after { content:""; width:7px; height:7px; border-right:1.8px solid currentColor; border-bottom:1.8px solid currentColor; transform:rotate(45deg) translateY(-2px); transition:transform .2s; }
+  .topic-more[open] > summary { display:none; }
 
-  .contact { padding:18px 20px 72px; color:var(--muted); font-size:15px; }
+  .contact { padding:20px 20px 72px; color:var(--muted); font-size:15px; }
   .contact a { color:var(--accent-ink); text-decoration:underline; }
+  @media (max-width:640px){ .lhero { padding:40px 20px 32px; } .quick { padding-top:24px; } .hsearch kbd { display:none; } }
 </style>
