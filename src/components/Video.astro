@@ -4,29 +4,55 @@
  * - YouTube (watch / youtu.be / embed) → auto-embed
  * - Cloudflare Stream / Mux / Vimeo embed URLs → used as-is (iframe)
  * - Direct .mp4 / .webm (e.g. from your CDN bucket) → <video> player
+ *
+ * Shown as one slim row (thumbnail + title) that opens the player on click,
+ * so the written steps stay on the first screen. The player loads only then.
  */
 const { src, title = 'Video' } = Astro.props as { src: string; title?: string };
 const isFile = /\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(src);
+const yt = src.match(/(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([\w-]{11})/);
 
 function toEmbed(u: string): string {
-  const yt = u.match(/(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([\w-]{11})/);
-  if (yt) return `https://www.youtube-nocookie.com/embed/${yt[1]}`;
+  if (yt) return `https://www.youtube-nocookie.com/embed/${yt[1]}?autoplay=1&rel=0`;
   const vimeo = u.match(/vimeo\.com\/(\d+)/);
-  if (vimeo) return `https://player.vimeo.com/video/${vimeo[1]}`;
+  if (vimeo) return `https://player.vimeo.com/video/${vimeo[1]}?autoplay=1`;
   return u; // already an embed URL (Cloudflare Stream / Mux / etc.)
 }
 const embed = isFile ? src : toEmbed(src);
+const thumb = yt ? `https://i.ytimg.com/vi/${yt[1]}/mqdefault.jpg` : null;
+// "Upsell – Cart Upsell: Suggest…" → "Cart Upsell: Suggest…" (the section is already the page's crumb)
+const label = title.includes(' – ') ? title.split(' – ').slice(1).join(' – ') : title;
 ---
-<div class="video">
-  {isFile ? (
-    <video controls preload="metadata" playsinline src={embed}></video>
-  ) : (
-    <iframe
-      src={embed}
-      title={title}
-      loading="lazy"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
-      allowfullscreen
-    ></iframe>
-  )}
+<div class="vid" data-embed={embed} data-file={isFile ? '1' : undefined} data-title={title}>
+  <button type="button" class="vid-row" aria-label={`Play the video: ${label}`}>
+    <span class="vid-thumb">
+      {thumb && <img src={thumb} alt="" width="320" height="180" loading="lazy" decoding="async" />}
+      <span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg></span>
+    </span>
+    <span class="vid-tx">
+      <span class="vid-k">Watch it in the app</span>
+      <span class="vid-t">{label}</span>
+    </span>
+    <span class="vid-go" aria-hidden="true">Play</span>
+  </button>
 </div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.vid').forEach((box) => {
+    const btn = box.querySelector('button');
+    btn?.addEventListener('click', () => {
+      const src = box.dataset.embed || '';
+      const player = box.dataset.file
+        ? Object.assign(document.createElement('video'), { src, controls: true, autoplay: true, playsInline: true })
+        : Object.assign(document.createElement('iframe'), {
+            src, title: box.dataset.title || 'Video', allowFullscreen: true,
+            allow: 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen',
+          });
+      const frame = document.createElement('div');
+      frame.className = 'video';
+      frame.appendChild(player);
+      box.replaceChildren(frame);
+      box.classList.add('open');
+    });
+  });
+</script>
