@@ -211,6 +211,8 @@ a:focus-visible, button:focus-visible, .sidebar a:focus-visible { outline:2px so
 .edge-zone.l { left: 0; } .edge-zone.r { right: 0; }
 
 .prose img { cursor: zoom-in; }
+/* The video row's thumbnail is not an article image: no margin, border or zoom. */
+.prose .vid-thumb img { margin:0; border:0; border-radius:0; max-width:none; height:100%; cursor:pointer; }
 
 @media (max-width: 860px){ .edge, .edge-zone, .focus-btn { display: none !important; } .shell.focus { grid-template-columns: minmax(0,1fr); } }
 

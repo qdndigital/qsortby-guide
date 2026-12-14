@@ -133,7 +133,7 @@ const fmt = updated ? new Intl.DateTimeFormat('en', { dateStyle: 'medium' }).for
         lb.classList.remove('open'); document.body.style.overflow = '';
         setTimeout(() => { img.style.transition = 'none'; img.style.transform = 'translate(0,0) scale(1)'; }, 320);
       };
-      document.querySelectorAll('.prose img').forEach((el) => el.addEventListener('click', () => open(el)));
+      document.querySelectorAll('.prose img').forEach((el) => { if (!el.closest('.vid')) el.addEventListener('click', () => open(el)); });
       lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
       document.getElementById('lbClose')?.addEventListener('click', close);
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && lb.classList.contains('open')) close(); });
