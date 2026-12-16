@@ -1,7 +1,7 @@
 ---
 title: "Build a bundle"
 description: "A page where shoppers pick several products for one deal."
-updated: 2026-12-07
+updated: 2026-12-16
 ---
 import Callout from '../../../components/Callout.astro';
 
@@ -20,10 +20,11 @@ There are two parts: create the bundle, then put it on your store.
 1. Go to **Upsell** and press **Set up** next to **Build a bundle**.
 2. Under **What goes in the bundle**, enter **How many to pick**.
 3. Choose where the products come from: **A collection**, or **Products I choose**. Then press **Choose collection** or **Choose products** and pick them.
-4. Under **The deal**, choose what shoppers get (see below).
-5. Write a heading and button text.
-6. Set **Status** to **Live on your store** and press **Save**.
-7. If you see **Allow discounts**, press it and accept in Shopify. You only do this once.
+4. Optional: choose how to **Sort products by**, and how many **Products to show at most** (see [Which products shoppers see](#which-products-shoppers-see)).
+5. Under **The deal**, choose what shoppers get (see below).
+6. Write a heading and button text.
+7. Under **Where it shows**, choose **Live on your store** and press **Save**. To try it first, see [Test it on a preview theme](#test-it-on-a-preview-theme).
+8. If you see **Allow discounts**, press it and accept in Shopify. You only do this once.
 
 ### 2. Put it on your store
 
@@ -31,6 +32,8 @@ There are two parts: create the bundle, then put it on your store.
 2. Press **Add section → Apps → Algorithm - Bundle**, then **Save**.
 3. In Shopify, go to **Online Store → Pages → Add page**. Under **Template**, choose **bundle**, then save.
 4. Add a link to this page in your store's menu, so shoppers can find it.
+
+To tell shoppers about it, press **Send push** at the top of the bundle. It shows when [QPushly](/docs/settings/qpushly) is on. Add your bundle page's address to the push in QPushly.
 
 ## Choose the deal
 
@@ -69,17 +72,32 @@ The second setting applies to every bundle in your store.
 
 **The deal only works on a complete bundle.** If they remove a product in the cart, or change its quantity, that bundle goes back to full price.
 
-Sold-out products aren't shown. From a collection, best sellers come first.
+## Which products shoppers see
+
+Sold-out products aren't shown. Each step has two settings:
+
+- **Sort products by**: **Collection order** (the default; for hand-picked products it reads **The order I chose them in**), **Best selling, last 30 days**, **Newest first**, **Alphabetical, A–Z**, or price, low to high or high to low. A change to the collection's order in Shopify can take a few minutes to show.
+- **Products to show at most**: 100 if you leave it empty, up to 250. The first ones in that order are shown. The deal still covers every product in the step.
+
+Products you add to or remove from the collection in Shopify show up by themselves: after about 2 minutes, or 10 minutes or more for an automated collection.
 
 ## More than one bundle
 
-You can have up to 5 live. Copy the **Bundle ID** from each bundle and paste it into its block. If the block's **Bundle ID** is empty, it shows your first live bundle.
+You can have up to 5 live. Copy the **Bundle ID** from each bundle and paste it into its block. If the block's **Bundle ID** is empty, it shows your first live bundle, or on a preview theme the bundle you're testing.
 
 Your live bundles can use 5 different collections and 300 hand-picked products in total. One step can have up to 50 hand-picked products.
 
+## Test it on a preview theme
+
+1. Under **Where it shows**, choose **Testing on a preview theme** and pick the **Preview theme**. If you have none, duplicate your theme in **Online Store → Themes** first.
+2. Press **Save**. **Open theme editor** now opens the preview theme: add the **Algorithm - Bundle** block to a page there.
+3. Open that page in the preview.
+
+Shoppers on your live store don't see it. The discount is real, though: anyone with that theme's preview link can get the deal, and any order you place is real. Orders from a test aren't counted in the bundle's numbers.
+
 ## See what it sold
 
-The bundle's page shows sales for the **last 30 days**: how many bundles, what shoppers paid, and how much was taken off.
+Once bundles sell, the bundle's page shows a **Last 30 days** card: how many bundles, what shoppers paid, and how much was taken off.
 
 ## If something isn't right
 
@@ -87,12 +105,12 @@ The bundle's page shows sales for the **last 30 days**: how many bundles, what s
 | --- | --- |
 | The page is empty | Does the bundle say **Live in Shopify**? If you use a **Bundle ID**, is it the right one? |
 | A product is missing | Is it sold out or on sale? |
-| *"This deal is only available in USD"* | A set price or amount only works in your store's currency. Use a percentage for other countries. |
+| *"This deal is only available in USD"* | Shopify gave no exchange rate for the shopper's currency. Normally a set price or amount is converted at Shopify's rate and rounded to a whole amount. A percentage works in every currency. |
 | There's no discount in the cart | Is the bundle complete? Is another discount being used instead? |
 | *"Your cart is too full for another bundle"* | The shopper needs to check out first. |
 
 ## Stop it
 
-Set **Status** to **Off** and save.
+Under **Where it shows**, choose **Off — kept as a draft** and save.
 
 You can also stop all bundles from the **Discounts** page in Shopify. QSortby won't turn them back on until you press **Start bundles again**.

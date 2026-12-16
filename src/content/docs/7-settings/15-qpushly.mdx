@@ -1,0 +1,86 @@
+---
+title: "QPushly push notifications"
+description: "Use QPushly, our web push app, together with QSortby."
+updated: 2026-12-16
+---
+import Callout from '../../../components/Callout.astro';
+
+**QPushly** is our web push app. It's a separate app from QSortby. If you use both, QSortby can:
+
+- rank products differently for shoppers who came from a push, or who get your pushes,
+- start a push about a collection, a gift or a bundle,
+- show which visitors came from a push, and what QPushly's pushes earned.
+
+There's nothing to connect. QSortby finds QPushly in your theme by itself.
+
+## Check that QPushly is on
+
+Go to **Settings → Integrations** and find the **QPushly** card.
+
+| The card shows | What to do |
+| --- | --- |
+| **On** | Nothing. Everything on this page works. |
+| **Off in your theme** | Press **Turn it on**. Switch QPushly on in **App embeds**, then save the theme. |
+| **Get QPushly** | QPushly isn't installed. Press the button to get it from the Shopify App Store. |
+| **See QPushly** | QSortby couldn't read your theme just now. Open the page again later. |
+
+## Rank products for push shoppers
+
+**Plan:** Starter and up.
+
+In a [personalization rule](/docs/personalization/create-a-rule), add a group with one of these conditions, set to **Yes**:
+
+| Condition | Who matches |
+| --- | --- |
+| **Came from a push notification** | Shoppers whose visit started from a push. Most push apps mark their links the same way as QPushly, so their pushes count too. It stays **Yes** until 30 minutes pass without a page. |
+| **Gets your push notifications** | Shoppers who get your pushes on this browser. This works with QPushly only. Without it, the answer is always **No**. |
+
+The **Start from a template** list has both ready-made: **Came from a push** and **Push subscribers**.
+
+Nothing about the shopper is sent anywhere for this. QSortby reads both facts in their browser.
+
+## Send a push from QSortby
+
+When QPushly is **On**, a **Send push** button appears at the top of:
+
+- a **collection** page, unless the collection is in test mode,
+- a **gift** that shoppers can get right now,
+- a **bundle** that is live, once its deal is filled in.
+
+It opens QPushly in a new tab, with a draft campaign filled in. **Nothing is sent** until you send it from QPushly.
+
+| From | Title | Message | Link |
+| --- | --- | --- | --- |
+| **Collection** | The collection's name | *"Tap to see the collection."* | The collection |
+| **Gift** | *"Free gift with your order"* | What to buy and what they get, such as *"Spend $100 and get a free travel candle."* | Your home page |
+| **Bundle** | The bundle's heading | The deal, such as *"Pick 3 for $125."* | None. Add your bundle page's address in QPushly. |
+
+For a [For You collection](/docs/personalization/for-you-collections) whose page shows the For You block, the message reads *"Picked for you. Tap to see them."* Each shopper who taps it sees their own order.
+
+**A gift with an end date** adds when it ends, in your store's time zone, such as *"Ends Dec 20 at 3:45 PM."* QPushly then makes the campaign a flash sale that ends at the same time, so the push is never sent after the gift is over.
+
+You can change anything in the draft before you send it.
+
+## See who came from a push
+
+**Plan:** Pro and up.
+
+In **Results → Visitors**, the **Came from** column shows **Push** when a shopper's latest visit started from a push notification.
+
+## See what your pushes earned
+
+**Plan:** Pro and up.
+
+**Results → Impact** shows a card called **From your pushes, counted by QPushly**:
+
+| Figure | What it is |
+| --- | --- |
+| **From campaigns** | Revenue and orders QPushly credits to your campaigns, in the range you chose. |
+| **From automations** | The same, for your automations. |
+| **Can be sent a push** | How many shoppers can get a push now, and how many signed up in the range. |
+
+<Callout type="note" title="These are QPushly's numbers">
+They aren't added to QSortby's influenced revenue, and one order can be in both. Refunds aren't taken off, and only orders in your store's currency are counted. QPushly's own dashboard shows totals since it was installed, so its numbers are larger.
+</Callout>
+
+The card only shows when QPushly is installed and has subscribers, sign-ups or orders to show.

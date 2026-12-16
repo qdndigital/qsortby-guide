@@ -1,7 +1,7 @@
 ---
 title: "Write a Goes-with rule"
 description: "Choose which products go together, step by step."
-updated: 2026-12-07
+updated: 2026-12-16
 ---
 import Callout from '../../../components/Callout.astro';
 import Video from '../../../components/Video.astro';
@@ -12,33 +12,46 @@ For most rules you only need the first section. The others are optional.
 
 ## 1. Which products go together
 
-Each line says: **these products** pair up when they share **this value**.
+Each line has three steps.
 
-1. Choose which products the line covers, such as products tagged `outfit`.
-2. Choose what they pair on, such as a vendor, a tag or a metafield.
+1. **When the viewed product is**: **Any product**, or **A product that matches…** your conditions, such as products tagged `outfit`. On product pages, this decides which pages get suggestions. In a collection, the products that match are grouped.
+2. **Suggest**: what to show with it, such as **Products from the same vendor**, **Products sharing a tag** or **Products with the same metafield value**.
+3. **How many to suggest, and then**: how many products this line adds, and what happens next (see [Stop here](#stop-here)).
 
-Products with the same value become a **set**.
+In a collection, products with the same value become a **set** and sit next to each other.
 
-| You sell | Products covered | Pair on | Result |
+| You sell | When the viewed product is | Suggest | Result |
 | --- | --- | --- | --- |
-| Clothes | Tagged `outfit` | Metafield `custom.look_id` | One set for each look |
-| Candles | Product type *Candle* | Scent family | One set for each scent |
+| Clothes | Tagged `outfit` | **Products with the same metafield value**, `custom.look_id` | One set for each look |
+| Candles | Product type *Candle* | **Products with the same metafield value**, scent family | One set for each scent |
 
 Good to know:
 
-- You can add several lines. If you use **Every product**, put it last.
+- You can add several lines. If you use **Any product**, put it last.
 - A product with no value is left out.
 - If a product is in two sets, the higher line wins the places next to it. Use ↑ and ↓ to move a line.
+- To limit what is suggested, open **Only products that match…** under **Suggest**. It works on product pages only.
 
 ### Special ways to pair
 
-| Pair on | What it does | Where it shows |
+| Suggest | What it does | Where it shows |
 | --- | --- | --- |
 | **My own lists** | You pick the products by hand. | Collections and product pages |
+| **Products in collections you pick** | Products in up to 20 collections you choose, in stock first. | Product pages only |
 | **Similar products** | QSortby finds products that are alike. | Product pages only |
 | **Bought together** | QSortby uses your orders, and updates by itself. | Product pages only |
 
 For *Bought together*, a pair needs at least 5 orders in the last 90 days. To stop pairs changing too often, each one stays for at least a week.
+
+### Stop here
+
+In step 3, under **After this rule**, choose **Keep checking the rules below** or **Stop here**. With **Stop here**, a product this line covers skips every line below it. On product pages, a **Similar products**, **Bought together** or **Products in collections you pick** line below still adds suggestions.
+
+On one of those three lines, **Stop here** works on product pages only. Collections don't use those lines, so the lines below still run there.
+
+<Callout type="note" title="Rules written before December 15, 2026">
+Step 1 used to limit what was suggested, too. On product pages, it now only picks which pages get suggestions. If a rule relied on that, add the same conditions under **Only products that match…** in step 2.
+</Callout>
 
 ## 2. Bring company to a product (optional)
 
@@ -59,8 +72,6 @@ Products here are never suggested with another product. Use it for gift cards, s
 This doesn't affect section 2.
 
 ## 4. Other settings (optional)
-
-**Stop here.** A product that matches this line skips the lines below it. *Example: sale items pair only with other sale items.*
 
 **If a product in the set is out of stock:**
 
