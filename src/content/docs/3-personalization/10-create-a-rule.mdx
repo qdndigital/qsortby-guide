@@ -1,7 +1,7 @@
 ---
 title: "Create a personalization rule"
 description: "Show different shoppers a different product order."
-updated: 2026-12-07
+updated: 2026-12-16
 ---
 import Callout from '../../../components/Callout.astro';
 import Video from '../../../components/Video.astro';
@@ -40,14 +40,18 @@ A group has two parts.
 
 | Condition | Meaning |
 | --- | --- |
-| **Purchase count** | How many times they've bought from you. |
-| **Visit count** | How many times they've visited. |
+| **Past purchases** | How many times they've bought from you. |
+| **Number of visits** | How many times they've visited. |
 | **Days since last visit** | How long since they were here. A first-time visitor never matches this. |
-| **Cart size** | How many items are in their cart. |
+| **Items in cart** | How many items are in their cart. |
+| **Came from a push notification** | **Yes** if this visit started from a push notification. It stays **Yes** until 30 minutes pass without a page. |
+| **Gets your push notifications** | **Yes** if this shopper gets your pushes on this browser. Works with [QPushly](/docs/settings/qpushly) only. |
 
 <Callout type="warning" title="Don't use Cart value">
-It doesn't work on the storefront yet, so nobody will match it. Use **Cart size** instead.
+It doesn't work on the storefront yet, so nobody will match it. Use **Items in cart** instead.
 </Callout>
+
+The **Start from a template** list has ready-made groups, including **Came from a push** and **Push subscribers**.
 
 **2. What they see first.** Choose [signals](/docs/personalization/signals), such as *Recently viewed* or *Top sellers*, and drag them into order. The signal at the top counts most. For exact numbers, open **Set importance %**.
 
