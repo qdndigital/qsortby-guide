@@ -1,14 +1,14 @@
 ---
 title: "Storefront data"
-description: "Use QSortby's related products in your own theme. For developers."
-updated: 2026-12-07
+description: "Use QSortby's data in your own theme, a mobile app or a headless storefront. For developers."
+updated: 2026-12-22
 ---
 import Callout from '../../../components/Callout.astro';
 import Video from '../../../components/Video.astro';
 
 <Video src="https://youtu.be/hv42O_Uv1b0" title="Settings – Storefront Data: Sync Related Products for Your Theme" />
 
-This page is for **developers** who want to show related products in a custom theme section. If you don't write code, use the [theme blocks](/docs/auto-sort/theme-blocks) instead.
+This page is for **developers** who want to show related products in a custom theme section, or bring QSortby into a mobile app or a headless storefront. If you don't write code, use the [theme blocks](/docs/auto-sort/theme-blocks) instead.
 
 **Plan:** Pro and up.
 
@@ -47,6 +47,8 @@ QSortby writes these to every product, and updates only what changed:
 - `qsortby.related_similar`
 - `qsortby.related_goes_with` (needs at least one Goes-with rule switched on)
 
+A mobile app or app builder can read these lists too, through Shopify's Storefront API.
+
 The first run on a large store can take a while. This feature is being rolled out, so the card may say it is waiting to start on your store.
 
 <Callout type="warning" title="Turning it off deletes the data">
@@ -81,3 +83,46 @@ If a list is empty, `reason` tells you why:
 | `unknown_product` | The product wasn't found. |
 
 A **403** means the switch is off or your plan doesn't include it. Show nothing in that case.
+
+## Headless & mobile apps
+
+Use this when your store also sells through a **mobile app**, an **app builder** (such as Fuego or Tapcart) or a **headless storefront** (such as Hydrogen). They can't use the theme blocks, so they call QSortby directly. They get:
+
+- **For You** and **Best Sellers** lists
+- **Goes with** pairs and related products
+- your cart, popup, bought-together and free-shipping **upsells**
+- shopper **events**, which make For You personal
+
+### Turn it on
+
+1. Go to **Settings → Storefront data → Headless & mobile apps**.
+2. Switch on **Allow apps and headless storefronts to call QSortby**.
+3. Press **Copy key** and give the key to whoever builds your app or storefront.
+
+<Callout type="note" title="The key is public">
+It goes inside your app, so anyone can find it. It only tells QSortby which store a request is for. It can't change anything, and it opens nothing a visitor can't already see. If someone else starts using it, press **Replace key**, or switch it off.
+</Callout>
+
+Turning it off, or moving to a plan without it, stops every request. Uninstalling QSortby deletes the key.
+
+### For developers
+
+Send the key in the `x-qsortby-key` header:
+
+```bash
+curl 'https://app.qsortby.com/storefront/v1/personalize-feed?collectionHandle=for-you&visitorId=DEVICE-ID' \
+  -H 'x-qsortby-key: qspk_your_key'
+```
+
+- **Address:** `https://app.qsortby.com/storefront/v1`. The paths are the same as under `/apps/qsortby/v1` above, such as `related`, and each keeps its own switch: `related` still needs **Publish related-product lists to my storefront**.
+- **One ID per device.** Create it once, keep it, and send the same value everywhere. Otherwise QSortby can't connect an order to the browsing before it.
+- **Never make a screen wait.** If QSortby doesn't answer within a few seconds, show your own list.
+- A **401** means a wrong key, or the switch is off.
+
+**A headless website** can add one tag instead of sending events by hand. It tracks page views, product views, searches and adds to cart:
+
+```html
+<script async src="https://app.qsortby.com/storefront/v1/qsortby.js?key=qspk_your_key"></script>
+```
+
+Ask QSortby support for the full developer guide.
