@@ -1,7 +1,7 @@
 ---
 title: "Use Goes-with pairs in your theme"
 description: "Save your pairs on each product in Shopify, for your theme or a developer to use."
-updated: 2026-12-07
+updated: 2026-12-22
 ---
 import Callout from '../../../components/Callout.astro';
 import Video from '../../../components/Video.astro';
@@ -41,6 +41,8 @@ If you switch it off, or move to a plan without it, QSortby deletes what it save
 | --- | --- |
 | `qsortby.pairwith` | Every set the product is in: rule name, partner ids and handles. |
 | `qsortby.pairwith_<rule-handle>` | A product list for one rule. *Complete the look* becomes `qsortby.pairwith_complete-the-look`. |
+
+The product lists (`qsortby.pairwith_<rule-handle>`) can also be read through Shopify's **Storefront API**, so a mobile app or app builder can show them. They become readable the next time QSortby publishes. Press **Publish now** to do it straight away.
 
 In-stock products come first. A rule gives 50 products by default, or 5 for *Similar products* and *Bought together*. The most is 50 per rule and 128 per product.
 
