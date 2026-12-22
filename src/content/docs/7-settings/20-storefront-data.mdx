@@ -107,22 +107,115 @@ Turning it off, or moving to a plan without it, stops every request. Uninstallin
 
 ### For developers
 
-Send the key in the `x-qsortby-key` header:
+Send the key in the `x-qsortby-key` header. If your tool can only set a URL, add `?key=qspk_…` instead.
 
 ```bash
 curl 'https://app.qsortby.com/storefront/v1/personalize-feed?collectionHandle=for-you&visitorId=DEVICE-ID' \
   -H 'x-qsortby-key: qspk_your_key'
 ```
 
-- **Address:** `https://app.qsortby.com/storefront/v1`. The paths are the same as under `/apps/qsortby/v1` above, such as `related`, and each keeps its own switch: `related` still needs **Publish related-product lists to my storefront**.
-- **One ID per device.** Create it once, keep it, and send the same value everywhere. Otherwise QSortby can't connect an order to the browsing before it.
-- **Never make a screen wait.** If QSortby doesn't answer within a few seconds, show your own list.
-- A **401** means a wrong key, or the switch is off.
+- **Address:** `https://app.qsortby.com/storefront/v1`, followed by an endpoint from the table below.
+- **One ID per device.** Create a random ID the first time, keep it, and send the same value as `visitorId` on the lists, as the `x-session-id` header on events and recently viewed, and in the cart attributes below. If they differ, QSortby can't connect an order to the browsing before it.
+- **IDs are digits, sent as text.** Remove `gid://shopify/Product/` from a Shopify ID: `gid://shopify/Product/7568373743816` becomes `"7568373743816"`.
+- **Prices and stock** come from Shopify, in the shopper's currency. QSortby says what to show and in which order.
+- **Never make a screen wait.** Give each call a time limit, such as 8 seconds. If it fails, show your own list.
 
-**A headless website** can add one tag instead of sending events by hand. It tracks page views, product views, searches and adds to cart:
+#### Endpoints
+
+| Endpoint | Gives | Main parameters |
+| --- | --- | --- |
+| `GET personalize-feed` | The **For You** list for this shopper. | `collectionHandle`, `visitorId`, `cartProductIds`, `recentlyViewedProductIds`, `page`, `pageSize` (up to 100) |
+| `GET best-sellers-feed` | **Best Sellers.** Keep each answer for 5 minutes. | `windowDays`, `page`, `pageSize` |
+| `GET pair-feed` | **Goes with** partners of one product. | `productId` or `handle`, `rule` (one rule's name, optional), `limit` |
+| `GET related` | One **related** list of a product. Also needs **Publish related-product lists to my storefront**. | `product_id` or `handle`, `type` (as in [API](#api) above), `page`, `pageSize` (up to 50) |
+| `GET recently-viewed` | Products this device viewed. | header `x-session-id`, `limit` (up to 50) |
+| `POST recently-viewed/track` | Records a product view. | header `x-session-id`, body `{ "productId": "…" }` |
+| `GET config` | Your upsell settings, each with the `id` to pass as `upsellId`. | none |
+| `POST cart-upsell` | **Cart upsell** products. | body `cartItems` (product IDs), `limit`, `totalCents` |
+| `POST popup` | A **popup**'s products. | body `upsellId`, `cartItems`, `totalCents` |
+| `GET fbt` | A **bought-together** offer. | `upsellId`, `anchors` (product IDs, comma-separated), `limit` |
+| `GET free-shipping` | The **free-shipping bar**. | `upsellId`, `totalCents`, `cartItems` (comma-separated) |
+| `POST events` | Records **shopper events**. | see [Events](#events) |
+
+- **For You:** if the answer has `disabled: true` or `useCollectionDefault: true`, show the collection in its normal order. Keep `serveId`, `configId`, `variant` and `intentRanked` from the answer: clicks and adds to cart send them back.
+- **Goes with and upsells:** `show: false`, or no products, means show nothing.
+- **Upsells** answer only if your plan includes them and they're switched on.
+- **Not available here:** gift with purchase, bundles, and the checkout and thank-you upsells.
+
+#### Events
+
+Events make For You personal. Collect them and send them every few seconds, up to 100 at a time. The answer is `202`.
+
+```http
+POST https://app.qsortby.com/storefront/v1/events
+Content-Type: application/json
+x-qsortby-key: qspk_your_key
+x-session-id: DEVICE-ID
+x-user-agent: MyStoreApp (iPhone; iOS 18)
+
+{ "events": [
+  { "type": "product_view", "timestamp": 1766300004000,
+    "payload": { "productId": "7568373743816", "productHandle": "coral-bikini-top" } }
+] }
+```
+
+| Event | When | Payload |
+| --- | --- | --- |
+| `session_start` | The app opens, comes back after 30 minutes or more, or a customer signs in. | `referrerType` (`direct`, `push`, `email`, `social`, `search`, `ad`), `device` (`mobile`, `tablet`, `desktop`), `tzOffsetMin`, `isLoggedIn`, `customerId` (signed in only) |
+| `product_view` | A product page opens. | `productId`, `productHandle` |
+| `add_to_cart` | After a successful add. | `productId`, `variantId`, `quantity` |
+| `remove_from_cart` | After a successful removal. | `productId`, `variantId` |
+| `product_clicked` | A product card is tapped. | `productId`, `position` (first card = 0). From a QSortby list, also `surface` (`for_you`, `best_sellers`, `goes_with`), `serveId`, `configId`, `variant`, `intentRanked`. |
+| `search` | A search is run. | `query` |
+
+- **`x-user-agent`** names the app and the device. Include `iPhone`, `iPad`, `Android … Mobile` or `Android`, so QSortby can tell phones from tablets. Never include the word `bot`: QSortby ignores crawlers.
+- **Consent:** if the app knows whether the shopper allowed tracking, add `"consent": { "analytics": true }` or `false` to the body. With `false`, QSortby keeps only `session_start` with `referrerType`, `device` and `tzOffsetMin`.
+
+#### Credit for orders
+
+QSortby reads cart attributes on each order to know which orders it influenced. The prefix comes from `config`, and is normally `qsortby`.
+
+**On every add to cart**, set:
+
+| Attribute | Value |
+| --- | --- |
+| `_qsortby_sid` | the device ID |
+| `_qsortby_visitor_id` | the device ID |
+| `_qsortby_via` | `headless` |
+
+**When the product came from a QSortby list**, also set:
+
+| Attribute | Value |
+| --- | --- |
+| `_qsortby_influenced` | `1` |
+| `_qsortby_surface` | `for_you`, `best_sellers` or `goes_with` |
+| `_qsortby_products` | the product ID |
+| `_qsortby_config` | the list's `configId`, when there is one |
+| `_qsortby_variant` | the list's `variant`, or `default` |
+
+Never set `_qsortby_influenced` for a product added from somewhere else. QSortby would report sales it didn't influence.
+
+#### Errors and limits
+
+| Answer | Meaning |
+| --- | --- |
+| `401` | A wrong key, or the switch is off. Show your own list. |
+| `404` | The endpoint isn't part of this API. |
+| `429` | Too many requests. Wait the seconds in `Retry-After`. |
+| `503` | QSortby couldn't answer just now. Show your own list. |
+
+One key allows 10,000 requests a minute. Events allow 10,000 a minute per store and 200 per device. Best Sellers allows 1,200 a minute per store, and For You 300 per shopper. App traffic doesn't use up your website's allowance.
+
+#### A headless website
+
+One tag tracks page views, product views, searches, product clicks and adds to cart:
 
 ```html
 <script async src="https://app.qsortby.com/storefront/v1/qsortby.js?key=qspk_your_key"></script>
 ```
 
-Ask QSortby support for the full developer guide.
+- **Clicks on QSortby lists:** put `data-qsortby-surface`, `data-qsortby-serve-id`, `data-qsortby-config-id`, `data-qsortby-variant` and `data-qsortby-intent-ranked` on the list's container, from the list's answer, and `data-qsortby-position` on each product link.
+- **Lists and cart attributes:** the script sets up `window.qsortby`, which fetches lists, such as `await qsortby.forYou({ collectionHandle: 'for-you' })`, and builds the cart attributes: `qsortby.cartAttributes({ surface: 'for_you', serve: feed, productId })`. Your cart code adds them, because your site makes its own carts.
+- **Adds the script can't see:** adds made on your server, or sent with `XMLHttpRequest`. Call `qsortby.track('add_to_cart', { variantId, quantity, productId })` for those.
+- **Consent:** the script follows Shopify's Customer Privacy API if the page loads it. Otherwise, add `data-consent="manual"` to the tag and call `qsortby.setConsent(true)` once the shopper agrees. With neither, events are sent as if the shopper agreed.
+- **Content Security Policy:** allow `https://app.qsortby.com` in `script-src` and `connect-src`.
